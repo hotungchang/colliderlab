@@ -1,0 +1,7 @@
+E0 Baseline (notebook)         mean 131.71  rms 15.93  rms/mean 0.121  σ68 10.88  tau-p σ68 26.3%  [50 ep, best 50, 20 s]
+E1 + standardised inputs       mean 129.58  rms 19.18  rms/mean 0.148  σ68 10.82  tau-p σ68 26.0%  [50 ep, best 50, 20 s]
+E2 + visible tau mass          mean 130.17  rms 17.16  rms/mean 0.132  σ68 11.00  tau-p σ68 25.1%  [50 ep, best 50, 22 s]
+E3 physics features            mean 128.77  rms 10.36  rms/mean 0.080  σ68  2.52  tau-p σ68 19.8%  [50 ep, best 44, 22 s]
+E4 deep network                mean 128.83  rms 10.95  rms/mean 0.085  σ68  2.19  tau-p σ68 19.6%  [150 ep, best 136, 134 s]
+E5 log-ratio target            mean 125.56  rms  6.95  rms/mean 0.055  σ68  0.62  tau-p σ68 18.9%  [140 ep, best 120, 126 s]
+E6 3-direction correction      mean 123.63  rms  4.48  rms/mean 0.036  σ68  1.60  tau-p σ68 19.0%  [64 ep, best 44, 58 s]

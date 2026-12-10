@@ -1,0 +1,13 @@
+[project]
+name = "colliderlab"
+version = "0.1.0"
+description = "對撞機資料分析：dimuon 質量譜擬合、H→ττ 質量回歸、H→bb jet 分類"
+requires-python = ">=3.11"
+
+[tool.setuptools]
+packages = ["colliderlab", "colliderlab.dimuon", "colliderlab.ditau", "colliderlab.jets", "colliderlab.app"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["slow: 讀真實資料做完整擬合或訓練的測試，要加 -m slow 才會跑"]
+addopts = "-m \"not slow\""

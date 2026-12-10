@@ -1,0 +1,13 @@
+# 開發和驗證（tests/reference 的逐個數字比對）時實際安裝的確切版本，Python 3.13、Windows 11、CPU 版 PyTorch。
+numpy==2.5.3
+scipy==1.18.1
+matplotlib==3.11.2
+uproot==5.7.7
+awkward==2.14.0
+iminuit==2.33.0
+pdg==2026.0
+torch==2.14.1
+scikit-learn==1.9.1
+streamlit==1.67.0
+pytest==9.2.0
+jupyterlab==4.6.4

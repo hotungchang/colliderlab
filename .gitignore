@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# 部分執行和重新訓練、驗證時的暫存結果
+results/partial/
+results_retrain/
+results_verify*/
+
+# 編輯器、系統、工具自己的資料夾
+.vscode/
+.claude/
+graphify-out/
+Thumbs.db
+.DS_Store

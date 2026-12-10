@@ -1,0 +1,11 @@
+Jet mass only                            validation AUC 0.8573
+Lepton count + lepton pT                 validation AUC 0.7571
+M0 Notebook CNN (14k jets, 30 ep)        validation AUC 0.8894  (loaded from task3_cache/M0.*)
+M1 Notebook CNN + all data               validation AUC 0.9001  (loaded from task3_cache/M1.*)
+M2 Deeper CNN + flips                    validation AUC 0.9182  (loaded from task3_cache/M2.*)
+M3 Deeper CNN, 5 channels                validation AUC 0.9448  (loaded from task3_cache/M3.*)
+M4 5-channel CNN + jet features          validation AUC 0.9567  (loaded from task3_cache/M4.*)
+M5 Top-10 particles, dense NN            validation AUC 0.8306  (loaded from task3_cache/M5.*)
+M6 Particle Flow Network                 validation AUC 0.9596  (loaded from task3_cache/M6.*)
+M0L Notebook CNN (14k jets, 100 ep)      validation AUC 0.8584  (loaded from task3_cache/M0L.*)
+M1L Notebook CNN + all data (up to 150 ep) validation AUC 0.9005  (loaded from task3_cache/M1L.*)
