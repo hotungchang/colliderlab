@@ -40,33 +40,33 @@
 
 ### 2.1 共用：four-momentum 和 invariant mass
 
-偵測器量到每個粒子的動量 $\vec p = (p_x, p_y, p_z)$。知道粒子的質量 $m$ 就能算能量：
+偵測器量到每個粒子的動量 $`\vec p = (p_x, p_y, p_z)`$。知道粒子的質量 $`m`$ 就能算能量：
 
 ```math
-E = \sqrt{|\vec p|^2 + m^2} \tag{1}
+E = \sqrt{|\vec p|^2 + m^2} \qquad (1)
 ```
 
 兩個粒子如果來自同一個母粒子的衰變，它們合起來的 invariant mass 就是母粒子的質量：
 
 ```math
-M = \sqrt{(E_1 + E_2)^2 - |\vec p_1 + \vec p_2|^2} \tag{2}
+M = \sqrt{(E_1 + E_2)^2 - |\vec p_1 + \vec p_2|^2} \qquad (2)
 ```
 
-$E_1, E_2$ 是兩個粒子的能量，$\vec p_1, \vec p_2$ 是動量。$M$ 是 Lorentz invariant：不管母粒子飛多快、往哪飛，算出來都一樣，所以可以拿來認粒子。
+$`E_1, E_2`$ 是兩個粒子的能量，$`\vec p_1, \vec p_2`$ 是動量。$`M`$ 是 Lorentz invariant：不管母粒子飛多快、往哪飛，算出來都一樣，所以可以拿來認粒子。
 
 描述方向用的量：
 
 ```math
-p_T = \sqrt{p_x^2 + p_y^2}, \qquad \phi = \operatorname{atan2}(p_y, p_x), \qquad \eta = \operatorname{artanh}\frac{p_z}{|\vec p|} = -\ln\tan\frac{\theta}{2} \tag{3}
+p_T = \sqrt{p_x^2 + p_y^2}, \qquad \phi = \mathrm{atan2}(p_y, p_x), \qquad \eta = \mathrm{artanh}\,\frac{p_z}{|\vec p|} = -\ln\tan\frac{\theta}{2} \qquad (3)
 ```
 
-$p_T$ 是 transverse momentum（垂直 beam 的動量大小），$\phi$ 是繞 beam 軸的角度，$\eta$ 是 pseudorapidity，$\theta$ 是和 beam 軸的夾角。兩個方向之間的距離：
+$`p_T`$ 是 transverse momentum（垂直 beam 的動量大小），$`\phi`$ 是繞 beam 軸的角度，$`\eta`$ 是 pseudorapidity，$`\theta`$ 是和 beam 軸的夾角。兩個方向之間的距離：
 
 ```math
-\Delta R = \sqrt{\Delta\eta^2 + \Delta\phi^2} \tag{4}
+\Delta R = \sqrt{\Delta\eta^2 + \Delta\phi^2} \qquad (4)
 ```
 
-其中 $\Delta\phi$ 要先摺回 $[-\pi, \pi)$。
+其中 $`\Delta\phi`$ 要先摺回 $`[-\pi, \pi)`$。
 
 ### 2.2 dimuon：共振峰的 binned Poisson likelihood fit
 
@@ -74,91 +74,91 @@ $p_T$ 是 transverse momentum（垂直 beam 的動量大小），$\phi$ 是繞 b
 
 #### 峰的形狀
 
-質量譜上一個粒子 = 訊號峰 + 平滑的背景。下面 $x$ 是 invariant mass，$m$ 是峰的位置，$\sigma$ 是偵測器的解析度。式 (5)(6)(7) 的 $G$、$V$、$\mathrm{CB}$ 對 $x$ 的積分都是 1，乘上事件數 $N$ 才是有 $N$ 個事件的峰。
+質量譜上一個粒子 = 訊號峰 + 平滑的背景。下面 $`x`$ 是 invariant mass，$`m`$ 是峰的位置，$`\sigma`$ 是偵測器的解析度。式 (5)(6)(7) 的 $`G`$、$`V`$、$`\mathrm{CB}`$ 對 $`x`$ 的積分都是 1，乘上事件數 $`N`$ 才是有 $`N`$ 個事件的峰。
 
 Gaussian 用在粒子本身的寬度遠小於解析度的時候，也就是 Υ(1S)、Υ(2S)、Υ(3S) 三個峰：
 
 ```math
-G(x; m, \sigma) = \frac{1}{\sigma\sqrt{2\pi}} \exp\left[-\frac{(x-m)^2}{2\sigma^2}\right] \tag{5}
+G(x; m, \sigma) = \frac{1}{\sigma\sqrt{2\pi}} \exp\left[-\frac{(x-m)^2}{2\sigma^2}\right] \qquad (5)
 ```
 
-Voigt 用在 ω、φ、Z。粒子壽命很短時，質量本身就有一個 Breit-Wigner 分佈，全寬 $\Gamma$（自然寬度）；偵測器再把它抹成 Gaussian。兩個的 convolution 就是 Voigt：
+Voigt 用在 ω、φ、Z。粒子壽命很短時，質量本身就有一個 Breit-Wigner 分佈，全寬 $`\Gamma`$（自然寬度）；偵測器再把它抹成 Gaussian。兩個的 convolution 就是 Voigt：
 
 ```math
-V(x; m, \sigma, \Gamma) = \int_{-\infty}^{\infty} \frac{1}{\pi}\,\frac{\Gamma/2}{(x' - m)^2 + (\Gamma/2)^2}\; G(x - x'; 0, \sigma)\, dx' \tag{6}
+V(x; m, \sigma, \Gamma) = \int_{-\infty}^{\infty} \frac{1}{\pi}\,\frac{\Gamma/2}{(x' - m)^2 + (\Gamma/2)^2}\; G(x - x'; 0, \sigma)\, dx' \qquad (6)
 ```
 
-ω、φ、Z 的 $\Gamma$ 固定用 PDG 的值，不當成 fit 的參數。
+ω、φ、Z 的 $`\Gamma`$ 固定用 PDG 的值，不當成 fit 的參數。
 
-Crystal Ball 用在 J/ψ、ψ(2S)。μ 子放出光子時，算出來的質量會偏低，峰的左邊多一條尾巴。令 $z = (x - m)/\sigma$：
+Crystal Ball 用在 J/ψ、ψ(2S)。μ 子放出光子時，算出來的質量會偏低，峰的左邊多一條尾巴。令 $`z = (x - m)/\sigma`$：
 
 ```math
 \mathrm{CB}(x; m, \sigma, \alpha, n) \propto
 \begin{cases}
 \exp(-z^2/2), & z > -\alpha \\[4pt]
 \left(\dfrac{n}{\alpha}\right)^{n} \exp(-\alpha^2/2)\,\left(\dfrac{n}{\alpha} - \alpha - z\right)^{-n}, & z \le -\alpha
-\end{cases} \tag{7}
+\end{cases} \qquad (7)
 ```
 
-$\alpha$ 是 Gaussian 核心接到 power-law 尾巴的位置（以 $\sigma$ 為單位），$n$ 是尾巴的指數；前面再乘一個常數，讓它對 $x$ 的積分等於 1。這個常數要存在，需要 $\alpha > 0$ 而且 $n > 1$：$n \le 1$ 時尾巴掉得太慢，積分會發散。J/ψ 實際用的是 Crystal Ball 加一個同中心、較寬的 Gaussian，$f_2$ 是寬 Gaussian 的比例，$k_2$ 是它的寬度相對核心的倍數：
+$`\alpha`$ 是 Gaussian 核心接到 power-law 尾巴的位置（以 $`\sigma`$ 為單位），$`n`$ 是尾巴的指數；前面再乘一個常數，讓它對 $`x`$ 的積分等於 1。這個常數要存在，需要 $`\alpha > 0`$ 而且 $`n > 1`$：$`n \le 1`$ 時尾巴掉得太慢，積分會發散。J/ψ 實際用的是 Crystal Ball 加一個同中心、較寬的 Gaussian，$`f_2`$ 是寬 Gaussian 的比例，$`k_2`$ 是它的寬度相對核心的倍數：
 
 ```math
-s(x) = N\left[(1 - f_2)\,\mathrm{CB}(x; m, \sigma, \alpha, n) + f_2\, G(x; m, k_2\sigma)\right] \tag{8}
+s(x) = N\left[(1 - f_2)\,\mathrm{CB}(x; m, \sigma, \alpha, n) + f_2\, G(x; m, k_2\sigma)\right] \qquad (8)
 ```
 
-背景用指數裡放多項式，一定是正的；$t$ 把 fit 範圍 $[\mathrm{lo}, \mathrm{hi}]$ 換到 $[-1, 1]$，讓各階係數 $c_k$ 大小差不多：
+背景用指數裡放多項式，一定是正的；$`t`$ 把 fit 範圍 $`[\mathrm{lo}, \mathrm{hi}]`$ 換到 $`[-1, 1]`$，讓各階係數 $`c_k`$ 大小差不多：
 
 ```math
-b(x) = \exp\left(c_0 + c_1 t + c_2 t^2 + \dots\right), \qquad t = \frac{2x - \mathrm{lo} - \mathrm{hi}}{\mathrm{hi} - \mathrm{lo}} \tag{9}
+b(x) = \exp\left(c_0 + c_1 t + c_2 t^2 + \dots\right), \qquad t = \frac{2x - \mathrm{lo} - \mathrm{hi}}{\mathrm{hi} - \mathrm{lo}} \qquad (9)
 ```
 
 #### 怎麼 fit
 
-把質量範圍分成很多格，第 $i$ 格的中心是 $x_i$、寬 $\Delta x$、有 $n_i$ 個事件。模型 $f(x; \theta)$（所有訊號峰加背景，$\theta$ 是全部參數）預測這一格有
+把質量範圍分成很多格，第 $`i`$ 格的中心是 $`x_i`$、寬 $`\Delta x`$、有 $`n_i`$ 個事件。模型 $`f(x; \theta)`$（所有訊號峰加背景，$`\theta`$ 是全部參數）預測這一格有
 
 ```math
-\mu_i(\theta) = f(x_i; \theta)\,\Delta x \tag{10}
+\mu_i(\theta) = f(x_i; \theta)\,\Delta x \qquad (10)
 ```
 
 個事件。每格的事件數服從 Poisson 分佈，所以最小化 Poisson deviance：
 
 ```math
-D(\theta) = 2\sum_i \left[\mu_i - n_i + n_i \ln\frac{n_i}{\mu_i}\right] \tag{11}
+D(\theta) = 2\sum_i \left[\mu_i - n_i + n_i \ln\frac{n_i}{\mu_i}\right] \qquad (11)
 ```
 
-質量譜兩端常有空的格子。$n_i = 0$ 時 $n_i \ln(n_i/\mu_i)$ 取極限值 0，那一格只貢獻 $2\mu_i$。
+質量譜兩端常有空的格子。$`n_i = 0`$ 時 $`n_i \ln(n_i/\mu_i)`$ 取極限值 0，那一格只貢獻 $`2\mu_i`$。
 
-$D$ 和 $-2\ln L$（$L$ 是 likelihood）只差一個和 $\theta$ 無關的常數。最小化用 MINUIT 的 MIGRAD；誤差用 HESSE，由 $D$ 在最小值的二階微分得到 covariance matrix $C$，$D$ 比最小值多 1 的地方就是 1σ。$D/\mathrm{ndf} \approx 1$ 表示模型描述得了資料（ndf = 格數 - 自由參數數）。圖上和互動介面上標的 `Poisson χ²/ndf`，分子就是這個 $D$。
+$`D`$ 和 $`-2\ln L`$（$`L`$ 是 likelihood）只差一個和 $`\theta`$ 無關的常數。最小化用 MINUIT 的 MIGRAD；誤差用 HESSE，由 $`D`$ 在最小值的二階微分得到 covariance matrix $`C`$，$`D`$ 比最小值多 1 的地方就是 1σ。$`D/\mathrm{ndf} \approx 1`$ 表示模型描述得了資料（ndf = 格數 - 自由參數數）。圖上和互動介面上標的 `Poisson χ²/ndf`，分子就是這個 $`D`$。
 
 fit 完還要知道範圍內有多少訊號事件。Crystal Ball 和 Voigt 的尾巴會伸到 fit 範圍外，所以範圍內的訊號數要另外積分，誤差用 covariance 傳遞：
 
 ```math
-S = \int_{\mathrm{lo}}^{\mathrm{hi}} s(x)\,dx, \qquad \sigma_S^2 = \vec g^{\,T} C\, \vec g, \qquad g_j = \frac{\partial S}{\partial \theta_j} \tag{12}
+S = \int_{\mathrm{lo}}^{\mathrm{hi}} s(x)\,dx, \qquad \sigma_S^2 = \vec g^{\,T} C\, \vec g, \qquad g_j = \frac{\partial S}{\partial \theta_j} \qquad (12)
 ```
 
-$g_j$ 用中央差分算。
+$`g_j`$ 用中央差分算。
 
-最後和 PDG 比。$m_\mathrm{fit} \pm \delta m_\mathrm{fit}$ 是 fit 的峰位和統計誤差：
+最後和 PDG 比。$`m_\mathrm{fit} \pm \delta m_\mathrm{fit}`$ 是 fit 的峰位和統計誤差：
 
 ```math
-\mathrm{pull} = \frac{m_\mathrm{fit} - m_\mathrm{PDG}}{\delta m_\mathrm{fit}} \tag{13}
+\mathrm{pull} = \frac{m_\mathrm{fit} - m_\mathrm{PDG}}{\delta m_\mathrm{fit}} \qquad (13)
 ```
 
-Z 的峰另外換 5 個 fit 範圍重做，把峰位的變動當成系統誤差：$\delta_\mathrm{syst} = (m_\mathrm{max} - m_\mathrm{min})/2$，總誤差 $\sqrt{\delta m_\mathrm{fit}^2 + \delta_\mathrm{syst}^2}$。
+Z 的峰另外換 5 個 fit 範圍重做，把峰位的變動當成系統誤差：$`\delta_\mathrm{syst} = (m_\mathrm{max} - m_\mathrm{min})/2`$，總誤差 $`\sqrt{\delta m_\mathrm{fit}^2 + \delta_\mathrm{syst}^2}`$。
 
 ### 2.3 ditau：用 neural network 修正 τ 的動量
 
-τ 衰變時 neutrino 偵測不到，量到的（REC）動量 $\vec p^{\,\mathrm{rec}}$ 比真正的（GEN）動量 $\vec p^{\,\mathrm{gen}}$ 小，用式 (2) 算的 $M(\tau\tau)$ 就偏低。麻煩的是 neutrino 帶走多少每個事件都不一樣，乘一個固定的常數補不回來（4.2 節有乘常數的結果）。模擬資料裡兩種動量都有，所以可以訓練網路：輸入 REC 的量，輸出一個修正，讓修正後的動量接近 GEN。
+τ 衰變時 neutrino 偵測不到，量到的（REC）動量 $`\vec p^{\,\mathrm{rec}}`$ 比真正的（GEN）動量 $`\vec p^{\,\mathrm{gen}}`$ 小，用式 (2) 算的 $`M(\tau\tau)`$ 就偏低。麻煩的是 neutrino 帶走多少每個事件都不一樣，乘一個固定的常數補不回來（4.2 節有乘常數的結果）。模擬資料裡兩種動量都有，所以可以訓練網路：輸入 REC 的量，輸出一個修正，讓修正後的動量接近 GEN。
 
 4.2 節比較了七種設定，代號 E0 到 E6。E0 是老師 notebook 原本的網路，E1 到 E6 一步一步改輸入、網路和目標。
 
-網路用 multilayer perceptron（MLP）。一層是 $\vec h = a(W\vec x + \vec b)$，$W$、$\vec b$ 是要學的權重，$a$ 是 activation（ReLU 或 SiLU）。輸入和目標先用 training set 的平均 $\mu$ 和標準差 $s$ 標準化，$x' = (x - \mu)/s$（E0 照原 notebook，沒有標準化）。訓練是最小化 mean squared error：
+網路用 multilayer perceptron（MLP）。一層是 $`\vec h = a(W\vec x + \vec b)`$，$`W`$、$`\vec b`$ 是要學的權重，$`a`$ 是 activation（ReLU 或 SiLU）。輸入和目標先用 training set 的平均 $`\mu`$ 和標準差 $`s`$ 標準化，$`x' = (x - \mu)/s`$（E0 照原 notebook，沒有標準化）。訓練是最小化 mean squared error：
 
 ```math
-\mathcal{L} = \frac{1}{N d}\sum_{k=1}^{N}\sum_{j=1}^{d} \left(\hat y_{kj} - y_{kj}\right)^2 \tag{14}
+\mathcal{L} = \frac{1}{N d}\sum_{k=1}^{N}\sum_{j=1}^{d} \left(\hat y_{kj} - y_{kj}\right)^2 \qquad (14)
 ```
 
-$\hat y_{kj}$ 是網路對第 $k$ 個事件的第 $j$ 個輸出，$y_{kj}$ 是對應的目標，$N$ 是事件數，$d$ 是輸出的個數（只修動量大小時 $d = 2$，修三個方向時 $d = 6$）。
+$`\hat y_{kj}`$ 是網路對第 $`k`$ 個事件的第 $`j`$ 個輸出，$`y_{kj}`$ 是對應的目標，$`N`$ 是事件數，$`d`$ 是輸出的個數（只修動量大小時 $`d = 2`$，修三個方向時 $`d = 6`$）。
 
 #### 要網路學什麼
 
@@ -166,34 +166,34 @@ $\hat y_{kj}$ 是網路對第 $k$ 個事件的第 $j$ 個輸出，$y_{kj}$ 是�
 
 ```math
 t^\mathrm{ratio} = \frac{|\vec p^{\,\mathrm{gen}}|}{|\vec p^{\,\mathrm{rec}}|}, \qquad
-t^\mathrm{log} = \ln\frac{|\vec p^{\,\mathrm{gen}}|}{|\vec p^{\,\mathrm{rec}}|} \tag{15}
+t^\mathrm{log} = \ln\frac{|\vec p^{\,\mathrm{gen}}|}{|\vec p^{\,\mathrm{rec}}|} \qquad (15)
 ```
 
-這兩種只修動量的大小，方向沿用 REC：$\vec p^{\,\mathrm{corr}} = t^\mathrm{ratio}\,\vec p^{\,\mathrm{rec}}$ 或 $e^{t^\mathrm{log}}\,\vec p^{\,\mathrm{rec}}$。第三種連方向也修。先在 REC τ 上建三個互相垂直的單位向量 $\hat u = \vec p^{\,\mathrm{rec}}/|\vec p^{\,\mathrm{rec}}|$、$\hat e_1 = (-\hat u_y, \hat u_x, 0)/\sqrt{\hat u_x^2 + \hat u_y^2}$、$\hat e_2 = \hat u \times \hat e_1$，目標是
+這兩種只修動量的大小，方向沿用 REC：$`\vec p^{\,\mathrm{corr}} = t^\mathrm{ratio}\,\vec p^{\,\mathrm{rec}}`$ 或 $`e^{t^\mathrm{log}}\,\vec p^{\,\mathrm{rec}}`$。第三種連方向也修。先在 REC τ 上建三個互相垂直的單位向量 $`\hat u = \vec p^{\,\mathrm{rec}}/|\vec p^{\,\mathrm{rec}}|`$、$`\hat e_1 = (-\hat u_y, \hat u_x, 0)/\sqrt{\hat u_x^2 + \hat u_y^2}`$、$`\hat e_2 = \hat u \times \hat e_1`$，目標是
 
 ```math
 t_0 = \ln\frac{\vec p^{\,\mathrm{gen}}\cdot\hat u}{|\vec p^{\,\mathrm{rec}}|}, \qquad
 t_1 = \frac{\vec p^{\,\mathrm{gen}}\cdot\hat e_1}{\vec p^{\,\mathrm{gen}}\cdot\hat u}, \qquad
-t_2 = \frac{\vec p^{\,\mathrm{gen}}\cdot\hat e_2}{\vec p^{\,\mathrm{gen}}\cdot\hat u} \tag{16}
+t_2 = \frac{\vec p^{\,\mathrm{gen}}\cdot\hat e_2}{\vec p^{\,\mathrm{gen}}\cdot\hat u} \qquad (16)
 ```
 
 還原成動量：
 
 ```math
-\vec p^{\,\mathrm{corr}} = |\vec p^{\,\mathrm{rec}}|\, e^{t_0} \left(\hat u + t_1\hat e_1 + t_2\hat e_2\right) \tag{17}
+\vec p^{\,\mathrm{corr}} = |\vec p^{\,\mathrm{rec}}|\, e^{t_0} \left(\hat u + t_1\hat e_1 + t_2\hat e_2\right) \qquad (17)
 ```
 
 #### 寬度怎麼量
 
-修正後每個事件用式 (2) 算 $M(\tau\tau)$，看分佈有多窄：
+修正後每個事件用式 (2) 算 $`M(\tau\tau)`$，看分佈有多窄：
 
 ```math
-\mathrm{rms} = \sqrt{\frac{1}{N}\sum_k \left(M_k - \bar M\right)^2}, \qquad \sigma_{68} = \frac{q_{84} - q_{16}}{2} \tag{18}
+\mathrm{rms} = \sqrt{\frac{1}{N}\sum_k \left(M_k - \bar M\right)^2}, \qquad \sigma_{68} = \frac{q_{84} - q_{16}}{2} \qquad (18)
 ```
 
-$\bar M$ 是平均，$q_{16}$、$q_{84}$ 是第 16、84 百分位數。rms 就是標準差（粒子物理習慣叫 rms），很受少數離群事件影響；$\sigma_{68}$ 只看中間 68% 的事件。
+$`\bar M`$ 是平均，$`q_{16}`$、$`q_{84}`$ 是第 16、84 百分位數。rms 就是標準差（粒子物理習慣叫 rms），很受少數離群事件影響；$`\sigma_{68}`$ 只看中間 68% 的事件。
 
-統計誤差用 bootstrap：從 test set 的 $N$ 個事件重抽 $N$ 個（可重複），重算 rms 和 $\sigma_{68}$，做 1,000 次，取第 2.5 到 97.5 百分位當 95% 區間。所有方法用同一組重抽，兩個方法的差可以直接比。bootstrap 只反映 test set 有限造成的誤差；網路訓練本身的隨機性要換 random seed 重新訓練才看得到，4.2 節有做。
+統計誤差用 bootstrap：從 test set 的 $`N`$ 個事件重抽 $`N`$ 個（可重複），重算 rms 和 $`\sigma_{68}`$，做 1,000 次，取第 2.5 到 97.5 百分位當 95% 區間。所有方法用同一組重抽，兩個方法的差可以直接比。bootstrap 只反映 test set 有限造成的誤差；網路訓練本身的隨機性要換 random seed 重新訓練才看得到，4.2 節有做。
 
 ### 2.4 jets：H → bb̄ 和輕夸克 jet 的分類
 
@@ -201,63 +201,63 @@ $\bar M$ 是平均，$q_{16}$、$q_{84}$ 是第 16、84 百分位數。rms 就�
 
 #### jet 影像
 
-jet 的動量 $\vec p_J$ 是所有粒子動量的和，方向 $(\eta_J, \phi_J)$。第 $i$ 個粒子的相對位置和 $p_T$ 比例：
+jet 的動量 $`\vec p_J`$ 是所有粒子動量的和，方向 $`(\eta_J, \phi_J)`$。第 $`i`$ 個粒子的相對位置和 $`p_T`$ 比例：
 
 ```math
-\Delta\eta_i = \eta_i - \eta_J, \qquad \Delta\phi_i = \phi_i - \phi_J, \qquad z_i = \frac{p_{T,i}}{p_{T,J}} \tag{19}
+\Delta\eta_i = \eta_i - \eta_J, \qquad \Delta\phi_i = \phi_i - \phi_J, \qquad z_i = \frac{p_{T,i}}{p_{T,J}} \qquad (19)
 ```
 
-$\Delta\phi_i$ 和式 (4) 一樣，先摺回 $[-\pi, \pi)$，所以 jet 落在 $\phi = \pm\pi$ 附近也不會被切開。把 $\Delta\eta, \Delta\phi \in [-0.4, 0.4]$ 的方框切成 32 × 32 格，像素 $(a, b)$ 的值是落在那一格的粒子的權重總和：
+$`\Delta\phi_i`$ 和式 (4) 一樣，先摺回 $`[-\pi, \pi)`$，所以 jet 落在 $`\phi = \pm\pi`$ 附近也不會被切開。把 $`\Delta\eta, \Delta\phi \in [-0.4, 0.4]`$ 的方框切成 32 × 32 格，像素 $`(a, b)`$ 的值是落在那一格的粒子的權重總和：
 
 ```math
-I_{ab} = \sum_{i \,\in\, \text{像素}(a,b)} w_i \tag{20}
+I_{ab} = \sum_{i \,\in\, \text{像素}(a,b)} w_i \qquad (20)
 ```
 
-$w_i = z_i$ 就是「$p_T$ 的分佈圖」。也做了 5 個 channel 的版本：帶電強子、光子、中性強子、輕子各一張（$w_i = z_i$，只算那一種粒子），加上帶電粒子個數（$w_i = 1$）。
+$`w_i = z_i`$ 就是「$`p_T`$ 的分佈圖」。也做了 5 個 channel 的版本：帶電強子、光子、中性強子、輕子各一張（$`w_i = z_i`$，只算那一種粒子），加上帶電粒子個數（$`w_i = 1`$）。
 
-另外算了 11 個 jet 的整體特徵給網路，例如 jet mass $m_J = \sqrt{E_J^2 - |\vec p_J|^2}$（$E_J = \sum_i |\vec p_i|$，把每個粒子當成沒有質量）和 girth $= \sum_i z_i\,\Delta R_i$（$\Delta R_i$ 是粒子 $i$ 到 jet 軸的距離，式 (4)）。
+另外算了 11 個 jet 的整體特徵給網路，例如 jet mass $`m_J = \sqrt{E_J^2 - |\vec p_J|^2}`$（$`E_J = \sum_i |\vec p_i|`$，把每個粒子當成沒有質量）和 girth $`= \sum_i z_i\,\Delta R_i`$（$`\Delta R_i`$ 是粒子 $`i`$ 到 jet 軸的距離，式 (4)）。
 
 #### 分類器
 
 試了三類網路：
 
 - CNN：把影像當圖片，用 3 × 3 的 convolution 找局部圖樣。
-- MLP：只拿 $p_T$ 最大的 10 個粒子，攤平成一個向量。
-- Particle Flow Network（PFN）：把 jet 當成「一堆粒子」。每個粒子的特徵 $\vec x_i$ 先通過同一個小網路 $\Phi$，全部加起來，和整體特徵 $\vec g$ 一起通過網路 $F$：
+- MLP：只拿 $`p_T`$ 最大的 10 個粒子，攤平成一個向量。
+- Particle Flow Network（PFN）：把 jet 當成「一堆粒子」。每個粒子的特徵 $`\vec x_i`$ 先通過同一個小網路 $`\Phi`$，全部加起來，和整體特徵 $`\vec g`$ 一起通過網路 $`F`$：
 
 ```math
-\text{logits} = F\left(\frac{1}{50}\sum_{i} \Phi(\vec x_i),\ \vec g\right) \tag{21}
+\text{logits} = F\left(\frac{1}{50}\sum_{i} \Phi(\vec x_i),\ \vec g\right) \qquad (21)
 ```
 
 加法和粒子的排列順序無關，所以網路不用管粒子怎麼排。除以 50 只是讓數值大小適中。
 
-每個網路輸出兩個數 $(\ell_0, \ell_1)$（logits），用 softmax 轉成「是 H → bb̄」的機率，訓練時最小化 cross-entropy：
+每個網路輸出兩個數 $`(\ell_0, \ell_1)`$（logits），用 softmax 轉成「是 H → bb̄」的機率，訓練時最小化 cross-entropy：
 
 ```math
 p = \frac{e^{\ell_1}}{e^{\ell_0} + e^{\ell_1}}, \qquad
-\mathcal{L} = -\frac{1}{N}\sum_{k=1}^{N} \left[y_k \ln p_k + (1 - y_k)\ln(1 - p_k)\right] \tag{22}
+\mathcal{L} = -\frac{1}{N}\sum_{k=1}^{N} \left[y_k \ln p_k + (1 - y_k)\ln(1 - p_k)\right] \qquad (22)
 ```
 
-$y_k = 1$ 是 H → bb̄（signal），$y_k = 0$ 是輕夸克（background）。
+$`y_k = 1`$ 是 H → bb̄（signal），$`y_k = 0`$ 是輕夸克（background）。
 
-為了知道網路比簡單的判斷好多少，另外有兩個不用網路的分數當對照。一個只看 jet mass：H → bb̄ 的 jet mass 集中在一個峰附近，輕夸克的 jet 在峰的兩邊都有，所以分數取離峰多遠，$-|m_J - m_0|$，越接近峰分數越高；$m_0$ 是 train 裡 H → bb̄ jet 質量的中位數（約 120 GeV）。另一個只看輕子：分數是 jet 裡電子和 μ 子的個數，再加上 0.001 乘以最硬那顆輕子的 $p_T$ 比例。$p_T$ 比例不會超過 1，所以它只在輕子個數一樣時決定高低。
+為了知道網路比簡單的判斷好多少，另外有兩個不用網路的分數當對照。一個只看 jet mass：H → bb̄ 的 jet mass 集中在一個峰附近，輕夸克的 jet 在峰的兩邊都有，所以分數取離峰多遠，$`-|m_J - m_0|`$，越接近峰分數越高；$`m_0`$ 是 train 裡 H → bb̄ jet 質量的中位數（約 120 GeV）。另一個只看輕子：分數是 jet 裡電子和 μ 子的個數，再加上 0.001 乘以最硬那顆輕子的 $`p_T`$ 比例。$`p_T`$ 比例不會超過 1，所以它只在輕子個數一樣時決定高低。
 
 #### 評估
 
-訂一個門檻 $t$，分數 $p > t$ 的判成 signal：
+訂一個門檻 $`t`$，分數 $`p > t`$ 的判成 signal：
 
 ```math
 \varepsilon_s(t) = \frac{\text{分數} > t \text{ 的 signal 數}}{\text{signal 總數}}, \qquad
-\varepsilon_q(t) = \frac{\text{分數} > t \text{ 的 background 數}}{\text{background 總數}} \tag{23}
+\varepsilon_q(t) = \frac{\text{分數} > t \text{ 的 background 數}}{\text{background 總數}} \qquad (23)
 ```
 
-$t$ 從大到小掃過去，$(\varepsilon_q, \varepsilon_s)$ 畫出來的就是 ROC 曲線。它下面的面積
+$`t`$ 從大到小掃過去，$`(\varepsilon_q, \varepsilon_s)`$ 畫出來的就是 ROC 曲線。它下面的面積
 
 ```math
-\mathrm{AUC} = \int_0^1 \varepsilon_s\, d\varepsilon_q = P\left(p_\text{signal} > p_\text{background}\right) \tag{24}
+\mathrm{AUC} = \int_0^1 \varepsilon_s\, d\varepsilon_q = P\left(p_\text{signal} > p_\text{background}\right) \qquad (24)
 ```
 
-也等於「隨機各挑一個 signal 和 background，signal 分數比較高」的機率：亂猜是 0.5，完美是 1。$1/\varepsilon_q$ 叫 background rejection。AUC 的誤差一樣用 bootstrap。
+也等於「隨機各挑一個 signal 和 background，signal 分數比較高」的機率：亂猜是 0.5，完美是 1。$`1/\varepsilon_q`$ 叫 background rejection。AUC 的誤差一樣用 bootstrap。
 
 ---
 
@@ -304,8 +304,8 @@ pip install -r requirements.txt
 
 - 總覽：三題的主要數字。
 - Dimuon 質量譜：選一個區間看標準分析的 fit；或切到「自訂單峰擬合」，自己拉質量範圍、格數，選峰的形狀（Gaussian／Voigt／Crystal Ball）和背景階數，馬上看到 fit、pull 和參數表。
-- H→ττ 質量回歸：勾選要比較的方法，看修正後的 $M(\tau\tau)$ 分佈和寬度；挑一個事件看每顆 τ 修正前後的動量。
-- H→bb̄ jet 分類：挑一個 jet 看影像、粒子列表和每個模型給的分數；拖門檻看 $\varepsilon_s$、$\varepsilon_q$ 和 background rejection。
+- H→ττ 質量回歸：勾選要比較的方法，看修正後的 $`M(\tau\tau)`$ 分佈和寬度；挑一個事件看每顆 τ 修正前後的動量。
+- H→bb̄ jet 分類：挑一個 jet 看影像、粒子列表和每個模型給的分數；拖門檻看 $`\varepsilon_s`$、$`\varepsilon_q`$ 和 background rejection。
 
 ### 在自己的程式裡用
 
@@ -338,7 +338,7 @@ pytest -m slow    # 用真實資料重跑整個分析，和原 notebook 的結�
 
 ### 4.1 dimuon：8 個粒子的質量
 
-8 個峰都 fit 到了。事件少的五個峰和 PDG 一致，事件最多的三個峰（J/ψ、Υ(1S)、Z）卻都比 PDG 低好幾個 σ。下表是 `python -m colliderlab dimuon` 的結果：質量的誤差是 fit 的統計誤差，pull 是式 (13)。J/ψ 和 ψ(2S) 的解析度是 Crystal Ball 的核心和較寬的 Gaussian 合起來的 rms 寬度 $\sigma\sqrt{(1 - f_2) + f_2 k_2^2}$，不含尾巴。
+8 個峰都 fit 到了。事件少的五個峰和 PDG 一致，事件最多的三個峰（J/ψ、Υ(1S)、Z）卻都比 PDG 低好幾個 σ。下表是 `python -m colliderlab dimuon` 的結果：質量的誤差是 fit 的統計誤差，pull 是式 (13)。J/ψ 和 ψ(2S) 的解析度是 Crystal Ball 的核心和較寬的 Gaussian 合起來的 rms 寬度 $`\sigma\sqrt{(1 - f_2) + f_2 k_2^2}`$，不含尾巴。
 
 | 粒子 | fit 的質量 [GeV] | PDG 的質量 [GeV] | pull | 解析度 σ [MeV] | 訊號事件數 |
 |---|---|---|---|---|---|
@@ -351,7 +351,7 @@ pytest -m slow    # 用真實資料重跑整個分析，和原 notebook 的結�
 | Υ(3S) | 10.338 ± 0.012 | 10.3551 | -1.4 | 89.9 | 456 ± 60 |
 | Z | 90.817 ± 0.039 | 91.1879 | -9.5 | 1269.3 | 4773 ± 89 |
 
-Fit 的品質（$D/\mathrm{ndf}$）：ω/φ 區 112.5/92、J/ψ 區 119.0/118、Υ 區 117.7/129、Z 區 41.2/39。
+Fit 的品質（$`D/\mathrm{ndf}`$）：ω/φ 區 112.5/92、J/ψ 區 119.0/118、Υ 區 117.7/129、Z 區 41.2/39。
 
 事件少的 5 個峰（ω、φ、ψ(2S)、Υ(2S)、Υ(3S)）和 PDG 差不到 1.5σ。J/ψ、Υ(1S)、Z 的 pull 是 -8.0、-5.4、-9.5，但要注意 pull 只用了統計誤差，這三個峰事件多、統計誤差非常小，所以千分之一的偏差就是好幾個 σ。Z 把 fit 範圍的系統誤差也算進去，是 90.817 ± 0.039（統計）± 0.050（fit 範圍）GeV，仍然比 PDG 低 0.371 GeV（0.4%），5.8σ，結論是不一致。
 
@@ -359,17 +359,17 @@ Fit 的品質（$D/\mathrm{ndf}$）：ω/φ 區 112.5/92、J/ψ 區 119.0/118、
 
 ![每個峰的 fit 質量相對 PDG 的差](results/task1_mass_offsets.png)
 
-J/ψ 的峰形狀花了比較多功夫。一開始只用一個 Crystal Ball，$D/\mathrm{ndf}$ 是 183/120；加上較寬的 Gaussian（式 (8)）之後降到 119/118。fit 時 $\alpha$ 限制在 0.3 到 5、$n$ 在 1.05 到 60 之間，而 J/ψ 的 $n$ fit 出來停在下限 1.05。為了確認這不影響峰位，把 $n$ 固定在 1.5 到 10 之間重做，J/ψ 的峰位最多只動 0.09 MeV（`charmonium_tail_check`），所以峰位幾乎不受尾巴形狀影響。
+J/ψ 的峰形狀花了比較多功夫。一開始只用一個 Crystal Ball，$`D/\mathrm{ndf}`$ 是 183/120；加上較寬的 Gaussian（式 (8)）之後降到 119/118。fit 時 $`\alpha`$ 限制在 0.3 到 5、$`n`$ 在 1.05 到 60 之間，而 J/ψ 的 $`n`$ fit 出來停在下限 1.05。為了確認這不影響峰位，把 $`n`$ 固定在 1.5 到 10 之間重做，J/ψ 的峰位最多只動 0.09 MeV（`charmonium_tail_check`），所以峰位幾乎不受尾巴形狀影響。
 
 ![J/ψ 和 ψ(2S) 區間的 fit](results/task1_fit_charmonium.png)
 
-J/ψ 和 ψ(2S) 的 fit。下面那一格是每一格的 pull $(n_i - \mu_i)/\sqrt{\mu_i}$，沒有成片偏一邊，表示形狀合理。
+J/ψ 和 ψ(2S) 的 fit。下面那一格是每一格的 pull $`(n_i - \mu_i)/\sqrt{\mu_i}`$，沒有成片偏一邊，表示形狀合理。
 
 ### 4.2 ditau：修正後的 Higgs 質量
 
-修正之後，$M(\tau\tau)$ 的 rms 從 21.2 GeV 降到 E6 的 4.5 GeV（bootstrap 95% 區間 4.2 到 4.7），平均從 78 GeV 回到 124 GeV。不過這個樣本的真值全都在 125 GeV 附近，網路有可能只是學到「答案是 125」，所以這些數字要配合本節後面的檢查一起看。
+修正之後，$`M(\tau\tau)`$ 的 rms 從 21.2 GeV 降到 E6 的 4.5 GeV（bootstrap 95% 區間 4.2 到 4.7），平均從 78 GeV 回到 124 GeV。不過這個樣本的真值全都在 125 GeV 附近，網路有可能只是學到「答案是 125」，所以這些數字要配合本節後面的檢查一起看。
 
-下表是 `python -m colliderlab ditau` 的結果（test set，24,031 個事件；真值都是 125 GeV）。$M_\mathrm{vis}$（visible mass）是不做任何修正、直接用兩顆 REC τ 的動量依式 (2) 算的質量；E2 的「τ 的可見質量」則是每一顆 τ 自己量到的質量。
+下表是 `python -m colliderlab ditau` 的結果（test set，24,031 個事件；真值都是 125 GeV）。$`M_\mathrm{vis}`$（visible mass）是不做任何修正、直接用兩顆 REC τ 的動量依式 (2) 算的質量；E2 的「τ 的可見質量」則是每一顆 τ 自己量到的質量。
 
 | 方法 | 平均 [GeV] | rms [GeV] | σ68 [GeV] | 網路參數個數 |
 |---|---|---|---|---|
@@ -378,7 +378,7 @@ J/ψ 和 ψ(2S) 的 fit。下面那一格是每一格的 pull $(n_i - \mu_i)/\sq
 | E0：老師 notebook 原本的網路（6 → 64 → 2） | 131.7 | 15.9 | 10.9 | 578 |
 | E1：加上標準化、選 validation 最好的 epoch | 129.6 | 19.2 | 10.8 | 578 |
 | E2：再加 τ 的可見質量當輸入 | 130.2 | 17.2 | 11.0 | 706 |
-| E3：改用轉動不變的輸入（$p_T$、$\eta$、$\Delta\phi$、$M_\mathrm{vis}$…） | 128.8 | 10.4 | 2.5 | 1,026 |
+| E3：改用轉動不變的輸入（$`p_T`$、$`\eta`$、$`\Delta\phi`$、$`M_\mathrm{vis}`$…） | 128.8 | 10.4 | 2.5 | 1,026 |
 | E4：較深的網路（3 × 128），同時改用 SiLU、dropout、AdamW、cosine 學習率、early stopping | 128.8 | 10.9 | 2.2 | 35,074 |
 | E5：目標改成 log，式 (15) | 125.6 | 6.9 | 0.6 | 35,074 |
 | E6：三個方向的修正，式 (16)(17) | 123.6 | 4.5 | 1.6 | 35,590 |
@@ -409,11 +409,11 @@ E0 另外 8 個 seed 的 rms 在 18.1 到 20.9 GeV，表上那次的 15.9 比這
 
 #### 網路是不是只學到「質量是 125」
 
-這個樣本的 $M(\tau\tau)$ 真值幾乎全是 125 GeV（約 16 萬個事件裡只有 6 個差超過 1 GeV，都不在 test set）。這代表網路不一定是在修動量，也可能只是把每個事件往 125 推。有三個結果顯示這件事真的在發生：
+這個樣本的 $`M(\tau\tau)`$ 真值幾乎全是 125 GeV（約 16 萬個事件裡只有 6 個差超過 1 GeV，都不在 test set）。這代表網路不一定是在修動量，也可能只是把每個事件往 125 推。有三個結果顯示這件事真的在發生：
 
 1. 就算網路把每顆 τ 的修正量猜得完全正確，rms 還有 12.0 GeV（只修大小）和 8.3 GeV（E6 的目標）（`perfect_regression`）。E5、E6 的 rms 比這個還小，表示網路不只在修動量，也學到「質量應該是 125」。
-2. 完全不用網路，每個事件的動量直接乘 $125/M_\mathrm{vis}$，rms 就只剩 0.11 GeV（`no_network_prior`）。在這個樣本上，知道答案是 125 比任何網路都準。
-3. 換輸入（`input_test`）：E2 的輸入只多加一個 $\ln M_\mathrm{vis}$，σ68 就從 11.0 掉到 2.4 到 2.8 GeV，和 E3（2.5 GeV）一樣；反過來，E3 的輸入拿掉 $\ln M_\mathrm{vis}$，σ68 是 4.2 到 4.4 GeV。所以關鍵是 $M_\mathrm{vis}$ 這個輸入：有它就到 2.5 GeV 左右，其他輸入是原始動量還是轉動不變的量差別不大；沒有它的時候，轉動不變的輸入仍然比原始動量好。
+2. 完全不用網路，每個事件的動量直接乘 $`125/M_\mathrm{vis}`$，rms 就只剩 0.11 GeV（`no_network_prior`）。在這個樣本上，知道答案是 125 比任何網路都準。
+3. 換輸入（`input_test`）：E2 的輸入只多加一個 $`\ln M_\mathrm{vis}`$，σ68 就從 11.0 掉到 2.4 到 2.8 GeV，和 E3（2.5 GeV）一樣；反過來，E3 的輸入拿掉 $`\ln M_\mathrm{vis}`$，σ68 是 4.2 到 4.4 GeV。所以關鍵是 $`M_\mathrm{vis}`$ 這個輸入：有它就到 2.5 GeV 左右，其他輸入是原始動量還是轉動不變的量差別不大；沒有它的時候，轉動不變的輸入仍然比原始動量好。
 
 所以這些數字說的是「在質量固定的樣本上能做到多窄」。沒有其他質量的樣本，沒辦法知道用在別的質量（例如 Z → ττ）會怎樣。
 
@@ -424,7 +424,7 @@ AUC 從老師原本 CNN 的 0.889 提高到 PFN 的 0.959。下面是 `python -m
 | 模型 | 輸入 | test AUC（± 95%） | 準確率 | 參數個數 |
 |---|---|---|---|---|
 | 只用 jet mass（離峰多遠） | 一個數 | 0.855 ± 0.008 | — | — |
-| 只用輕子 | 輕子個數和最硬輕子的 $p_T$ 比例，合成一個分數 | 0.758 ± 0.007 | — | — |
+| 只用輕子 | 輕子個數和最硬輕子的 $`p_T`$ 比例，合成一個分數 | 0.758 ± 0.007 | — | — |
 | M0：老師 notebook 原本的 CNN，14k 個 jet | 1-channel 影像 | 0.889 ± 0.006 | 82.2% | 524,802 |
 | M1：同一個 CNN，全部訓練資料 | 1-channel 影像 | 0.898 ± 0.006 | 82.8% | 524,802 |
 | M2：較深的 CNN 加翻轉增強 | 1-channel 影像 | 0.917 ± 0.005 | 85.1% | 191,858 |
@@ -461,7 +461,7 @@ jet 分類頁可以挑一個 jet，看它的影像、粒子列表和每個模型
 
 最直接的檢查是和原本的作業比。三個指令寫出的結果檔，都和我原本作業 notebook 的結果（存在 `tests/reference/`）逐個數字比過，完全相同；Task 2 的網路每次從頭訓練，只有訓練花的秒數每次不同。`pytest -m slow` 會重做這些比對（容許 1e-9 的相對誤差）。Task 3 平常讀 repo 裡的 cache，所以另外把 9 個分類模型全部從頭重訓過一次，每個 jet 的分數都和原本逐位元相同。
 
-快的測試檢查公式本身。例如 invariant mass 在沿 beam 方向的 Lorentz boost 後不變，每個 lineshape 的積分等於 $N$，對已知參數產生的 toy 資料做 fit 能在誤差內還原參數，`decode` 是 `targets` 的反運算（三個方向的目標限於沒被限制的事件）；jet 影像改用 `np.bincount` 的快速寫法，和老師原本用 `np.histogram2d` 的版本最多只差 $3\times10^{-8}$。
+快的測試檢查公式本身。例如 invariant mass 在沿 beam 方向的 Lorentz boost 後不變，每個 lineshape 的積分等於 $`N`$，對已知參數產生的 toy 資料做 fit 能在誤差內還原參數，`decode` 是 `targets` 的反運算（三個方向的目標限於沒被限制的事件）；jet 影像改用 `np.bincount` 的快速寫法，和老師原本用 `np.histogram2d` 的版本最多只差 $`3\times10^{-8}`$。
 
 物理上的對照是 4.1 節和 PDG 的比較，以及 4.3 節兩個不用網路的分數。
 
@@ -491,13 +491,13 @@ colliderlab/                 repo 最上層
 
 三個子套件大致都是同一條路：讀資料，算物理量或建模型，`pipeline.py` 把整個分析串起來，畫圖，最後由 `cli.py` 接到命令列。互動介面和 notebook 呼叫的是同一批函數，沒有另外寫一份計算。
 
-共用的部分很少。`kinematics.py` 是式 (1) 到 (4)（能量、invariant mass、$p_T$、$\phi$、$\eta$、$\Delta R$），三題都用；最上層的 `cli.py` 把 `python -m colliderlab <子命令>` 交給各子套件的 `cli.py`；`paths.py` 管資料檔和結果檔的位置，部分執行時把輸出導到 `results/partial/` 也是它處理。
+共用的部分很少。`kinematics.py` 是式 (1) 到 (4)（能量、invariant mass、$`p_T`$、$`\phi`$、$`\eta`$、$`\Delta R`$），三題都用；最上層的 `cli.py` 把 `python -m colliderlab <子命令>` 交給各子套件的 `cli.py`；`paths.py` 管資料檔和結果檔的位置，部分執行時把輸出導到 `results/partial/` 也是它處理。
 
-`dimuon/` 的資料從 `data.py` 的 `load_dimuon` 進來：讀 ROOT 檔、檢查每對電荷相反、算每一對的質量。峰和背景的形狀在 `lineshapes.py`，其中 `gaussian`、`voigt`、`crystal_ball` 回傳的值已經乘上事件數 $N$。fit 本身是 `binned_fit.py` 的 `BinnedFit`：`deviance` 算式 (11)（空的格子照 2.2 節的極限處理），`run` 呼叫 MIGRAD 和 HESSE，`signal_in_range` 做式 (12)。`resonances.py` 定義四個質量區間各自的模型（哪些峰、用哪個形狀、哪些參數共用或固定），4.1 節的檢查也在這裡：`charmonium_tail_check`（尾巴指數）、`charmonium_single_cb`（只用一個 Crystal Ball）、`z_range_variants`（換 fit 範圍）。`summary.py` 算 pull 和 Z 的系統誤差；`single_peak.py` 是互動介面用的通用單峰 fit，起始值自動決定。
+`dimuon/` 的資料從 `data.py` 的 `load_dimuon` 進來：讀 ROOT 檔、檢查每對電荷相反、算每一對的質量。峰和背景的形狀在 `lineshapes.py`，其中 `gaussian`、`voigt`、`crystal_ball` 回傳的值已經乘上事件數 $`N`$。fit 本身是 `binned_fit.py` 的 `BinnedFit`：`deviance` 算式 (11)（空的格子照 2.2 節的極限處理），`run` 呼叫 MIGRAD 和 HESSE，`signal_in_range` 做式 (12)。`resonances.py` 定義四個質量區間各自的模型（哪些峰、用哪個形狀、哪些參數共用或固定），4.1 節的檢查也在這裡：`charmonium_tail_check`（尾巴指數）、`charmonium_single_cb`（只用一個 Crystal Ball）、`z_range_variants`（換 fit 範圍）。`summary.py` 算 pull 和 Z 的系統誤差；`single_peak.py` 是互動介面用的通用單峰 fit，起始值自動決定。
 
-`ditau/` 的 `data.py` 讀資料後切成 70/15/15：GEN 動量相同的事件分在同一組再切，避免同一個事件同時出現在 train 和 test。`features.py` 做三種網路輸入，`targets` 算式 (15)(16) 的目標，`decode` 把網路輸出照式 (17) 還原成動量。E6 的目標在訓練時有限制範圍：$t_1$、$t_2$ 夾在 $\pm 0.1$ 之間，$\vec p^{\,\mathrm{gen}}\cdot\hat u$ 最小當成 $0.1\,|\vec p^{\,\mathrm{gen}}|$。約 2.5% 的訓練事件有一顆 τ 的 REC 方向和 GEN 差很多，不限制的話它們會主導 loss。`model.py` 是 MLP，`train.py` 是訓練迴圈（式 (14) 的 MSE、early stopping），`experiments.py` 的 `EXPERIMENTS` 列出 E0 到 E6 的設定。`metrics.py` 算式 (18)。4.2 節的分析都在 `analysis.py`：bootstrap、三個檢查，還有換 seed 再訓練，`seed_test` 用 `rerun` 以同樣的設定、不同的 seed 各訓練一次，只記下 test set 的平均、rms、σ68，不存網路。`pipeline.py` 的 `run_task2` 依序跑完，命令列加 `--skip-seeds` 就跳過換 seed 那段。
+`ditau/` 的 `data.py` 讀資料後切成 70/15/15：GEN 動量相同的事件分在同一組再切，避免同一個事件同時出現在 train 和 test。`features.py` 做三種網路輸入，`targets` 算式 (15)(16) 的目標，`decode` 把網路輸出照式 (17) 還原成動量。E6 的目標在訓練時有限制範圍：$`t_1`$、$`t_2`$ 夾在 $`\pm 0.1`$ 之間，$`\vec p^{\,\mathrm{gen}}\cdot\hat u`$ 最小當成 $`0.1\,|\vec p^{\,\mathrm{gen}}|`$。約 2.5% 的訓練事件有一顆 τ 的 REC 方向和 GEN 差很多，不限制的話它們會主導 loss。`model.py` 是 MLP，`train.py` 是訓練迴圈（式 (14) 的 MSE、early stopping），`experiments.py` 的 `EXPERIMENTS` 列出 E0 到 E6 的設定。`metrics.py` 算式 (18)。4.2 節的分析都在 `analysis.py`：bootstrap、三個檢查，還有換 seed 再訓練，`seed_test` 用 `rerun` 以同樣的設定、不同的 seed 各訓練一次，只記下 test set 的平均、rms、σ68，不存網路。`pipeline.py` 的 `run_task2` 依序跑完，命令列加 `--skip-seeds` 就跳過換 seed 那段。
 
-`jets/` 的 `data.py` 讀兩個 ROOT 檔，算每個粒子的 $\Delta\eta$、$\Delta\phi$（摺回 $[-\pi, \pi)$）、$z$ 和每個 jet 的動量、質量；`split_jets` 是固定的 70/15/15 切分。`images.py` 做式 (20) 的影像，`physics.py` 算 11 個整體特徵和只用輕子的分數（`lepton_score`），`particles.py` 準備 PFN 和 MLP 用的粒子列表。四種網路在 `models.py`。`registry.py` 記每個模型用哪個網路、哪種輸入、怎麼訓練：`MAIN_SPECS` 是表上的 M0 到 M6，`LONG_SPECS` 是訓練比較久的 M0L、M1L。`train.py` 用式 (22) 的 cross-entropy 訓練，結果存成 cache；`evaluate.py` 算式 (23)(24)。jet mass 的對照分數在 `pipeline.py` 的 `run_baselines`。`explore.py` 是給互動介面用的：單一 jet 的影像和分數、某個門檻下的 $\varepsilon_s$、$\varepsilon_q$、$1/\varepsilon_q$。
+`jets/` 的 `data.py` 讀兩個 ROOT 檔，算每個粒子的 $`\Delta\eta`$、$`\Delta\phi`$（摺回 $`[-\pi, \pi)`$）、$`z`$ 和每個 jet 的動量、質量；`split_jets` 是固定的 70/15/15 切分。`images.py` 做式 (20) 的影像，`physics.py` 算 11 個整體特徵和只用輕子的分數（`lepton_score`），`particles.py` 準備 PFN 和 MLP 用的粒子列表。四種網路在 `models.py`。`registry.py` 記每個模型用哪個網路、哪種輸入、怎麼訓練：`MAIN_SPECS` 是表上的 M0 到 M6，`LONG_SPECS` 是訓練比較久的 M0L、M1L。`train.py` 用式 (22) 的 cross-entropy 訓練，結果存成 cache；`evaluate.py` 算式 (23)(24)。jet mass 的對照分數在 `pipeline.py` 的 `run_baselines`。`explore.py` 是給互動介面用的：單一 jet 的影像和分數、某個門檻下的 $`\varepsilon_s`$、$`\varepsilon_q`$、$`1/\varepsilon_q`$。
 
 `app/` 的 `main.py` 和 `pages/` 是四個頁面，只放畫面；頁面用到的計算和畫圖都在 `helpers.py`，它呼叫上面三個子套件的函數，可以不開瀏覽器單獨測試。`cache.py` 讓讀資料、讀模型這些慢的步驟只做一次。
 
@@ -528,7 +528,7 @@ colliderlab/                 repo 最上層
 ## 6. 參考資料來源
 
 1. 陳凱風老師給的三個練習作業 notebook：`Task1_dimuon_mass`、`Task2_Htautau_regression`、`Task3_Hbb_jet_tagging`。原檔未修改，放在 `notebooks/original/`；四個 ROOT 資料檔也是老師提供的。Task 2 是模擬資料（老師的 notebook 有寫）；Task 3 分成 H → bb̄ 和輕夸克兩個檔，事先就知道每個 jet 的來源，所以也是模擬。Task 1 是 CMS 實驗公開的真實對撞資料（CMS Open Data，<https://opendata.cern.ch>），檔案是老師為這個練習準備的。我用了哪些、改了哪些，寫在 [DEVELOPMENT.md](DEVELOPMENT.md)。
-2. Particle Data Group, *Review of Particle Physics*，<https://pdg.lbl.gov>。質量、寬度和分支比用官方的 `pdg` Python 套件讀取（2026 年版）。4.1 節比較用的質量、Voigt 固定的 $\Gamma$ 都從這裡來。
+2. Particle Data Group, *Review of Particle Physics*，<https://pdg.lbl.gov>。質量、寬度和分支比用官方的 `pdg` Python 套件讀取（2026 年版）。4.1 節比較用的質量、Voigt 固定的 $`\Gamma`$ 都從這裡來。
 3. F. James and M. Roos, "Minuit: a system for function minimization and analysis of the parameter errors and correlations," *Comput. Phys. Commun.* **10** (1975) 343. 2.2 節的 MIGRAD、HESSE 出自這套程式；iminuit 是它的 Python 介面。
 4. Crystal Ball function：M. Oreglia, Ph.D. thesis, SLAC-R-236 (1980)；J. Gaiser, Ph.D. thesis, SLAC-R-255 (1982)；T. Skwarnicki, Ph.D. thesis, DESY F31-86-02 (1986)。式 (7) 的形狀出自這三篇。
 5. L. de Oliveira, M. Kagan, L. Mackey, B. Nachman, A. Schwartzman, "Jet-images — deep learning edition," *JHEP* **07** (2016) 069, arXiv:1511.05190。2.4 節把 jet 畫成影像交給 CNN 的做法。

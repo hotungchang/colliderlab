@@ -72,7 +72,7 @@
 
 ### 3.9 2026-12-10：構想書、清理、上傳
 
-我要 Claude 再看一次 COOL，並確認老師的題目和我的解答 notebook 沒有變（題目、資料、結果檔的雜湊都和 repo 裡的相同）。之後我要它把剩下的事直接做完：它依 README 做了一頁構想書並上傳到 COOL，清掉不會上傳的暫存結果，做了 `git init`、commit 和 push。
+我要 Claude 再看一次 COOL，並確認老師的題目和我的解答 notebook 沒有變（題目、資料、結果檔的雜湊都和 repo 裡的相同）。之後我要它把剩下的事直接做完：它依 README 做了一頁構想書並上傳到 COOL，清掉不會上傳的暫存結果，做了 `git init`、commit 和 push。push 之後它在 GitHub 上檢查 README 的顯示，發現式子有兩種顯示不正常，改了寫法再 push 一次。
 
 ## 4. 怎麼驗證 AI 的產出
 

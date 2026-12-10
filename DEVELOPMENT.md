@@ -63,7 +63,7 @@ Term Project 階段從 2026-11-19 開始，到目前分成七個工作階段：
 4. 11-20：三個示範 notebook，介面在真的瀏覽器裡實測，README 審閱（程式核對、Gemini 審、埋錯測試），用詞更正。
 5. 11-21：在乾淨的資料夾做全新下載測試；上傳前的整理（`.gitignore`、`requirements-lock.txt`，並把訓練紀錄檔裡的本機完整路徑改成相對位置）；查證參考文獻；Claude 起草這份文件和 AI_USAGE.md，另外寫了一份帶我讀程式的導讀（不在 repo 裡）。
 6. 11-28：跟上新版的解答 notebook，並改寫讀起來太像 AI 的文件和程式寫法，經過見下面。
-7. 12-10：我要 Claude 再看一次 COOL（構想的截止日改成 12 月 14 日，多了三個繳交區），並確認老師的題目和我的解答 notebook 在 11-28 之後沒有變。之後我要它把剩下的事直接做完：做一頁構想書並上傳到 COOL、清掉不會上傳的暫存結果、`git init`、commit、push。
+7. 12-10：我要 Claude 再看一次 COOL（構想的截止日改成 12 月 14 日，多了三個繳交區），並確認老師的題目和我的解答 notebook 在 11-28 之後沒有變。之後我要它把剩下的事直接做完：做一頁構想書並上傳到 COOL、清掉不會上傳的暫存結果、`git init`、commit、push。push 之後 Claude 在 GitHub 上看 README，發現有編號的式子排版壞掉，中文標點旁邊的行內式子也沒有被辨識，改了式子的寫法再 push 一次（式子內容沒變）。
 
 git 的紀錄從 2026-12-10 才開始。在那之前整個 project 沒有用 git，所以前六個階段沒有 commit 歷史，第一個 commit 就是當時已經做好的全部內容。`git init`、commit、push 是我請 Claude 操作的，repo 在 <https://github.com/hotungchang/colliderlab>。
 
