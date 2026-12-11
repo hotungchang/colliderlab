@@ -1,14 +1,14 @@
 """網路的輸入（features）、回歸目標（targets），以及把網路輸出還原成修正後 τ 動量的 decode。
 
 輸入 feat：
-    raw6   兩顆 τ 的 (px, py, pz)，原 notebook 的輸入
+    raw6   兩顆 τ 的 (px, py, pz)，老師的 notebook 用的輸入
     raw8   raw6 再加 rec_m1、rec_m2（衰變模式不同，微中子帶走的比例不一樣）
     phys   轉動不變的量：每顆 τ 的 log pT、η、log p、rec_m，加上 |Δφ|、Δη、log M_vis、
            log(1 + 可見系統的 pT)、pT1/(pT1 + pT2)。整個事件繞束流軸轉一個角度，物理不變，
            但 px、py 會變；直接給不會變的量，網路就不用自己學。
 
 目標 targ（每顆 τ 各一組）：
-    ratio     gen_p / rec_p（原 notebook）。尾巴很長
+    ratio     gen_p / rec_p（老師的 notebook 用的目標）。尾巴很長
     log       log(gen_p / rec_p)，尾巴短很多
     local3d   三個方向。在 REC τ 的局部座標（u 沿著 τ，e1、e2 和它垂直）預測
               log(p_gen·u / |p_rec|)、(p_gen·e1)/(p_gen·u)、(p_gen·e2)/(p_gen·u)
@@ -53,11 +53,16 @@ def features(p1: np.ndarray, m1: np.ndarray, p2: np.ndarray, m2: np.ndarray, kin
         return np.hstack([p1, p2])
     if kind == "raw8":
         return np.hstack([p1, p2, m1[:, None], m2[:, None]])
-    return phys_features(p1, m1, p2, m2)
+    if kind == "phys":
+        return phys_features(p1, m1, p2, m2)
+    raise ValueError(f"不認得的輸入種類 {kind!r}，可用的有 raw6、raw8、phys")
 
 
 def local_frame(p: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
-    """以動量 p 的方向為 z 軸的局部座標 (u, e1, e2)：u = p/|p|，e1 垂直 u 而且在 x-y 平面，e2 = u × e1。"""
+    """以動量 p 的方向為 z 軸的局部座標 (u, e1, e2)：u = p/|p|，e1 垂直 u 而且在 x-y 平面，e2 = u × e1。
+
+    p 剛好沿著 z 軸（px = py = 0）時 e1 的長度是 0，除下去會得到 NaN；資料裡沒有這種事件。
+    """
     u = p / np.linalg.norm(p, axis=1, keepdims=True)
     e1 = np.stack([-u[:, 1], u[:, 0], np.zeros(len(u))], axis=1)
     e1 /= np.linalg.norm(e1, axis=1, keepdims=True)
@@ -74,6 +79,8 @@ def targets(r1: np.ndarray, r2: np.ndarray, g1: np.ndarray, g2: np.ndarray, kind
         if kind == "ratio":
             return t
         return np.log(t)
+    if kind != "local3d":
+        raise ValueError(f"不認得的目標種類 {kind!r}，可用的有 ratio、log、local3d")
     out = []
     for r, g in ((r1, g1), (r2, g2)):
         u, e1, e2 = local_frame(r)
@@ -97,6 +104,8 @@ def decode(pred: np.ndarray, r1: np.ndarray, r2: np.ndarray, kind: str) -> tuple
         return r1 * pred[:, :1], r2 * pred[:, 1:2]
     if kind == "log":
         return r1 * np.exp(pred[:, :1]), r2 * np.exp(pred[:, 1:2])
+    if kind != "local3d":
+        raise ValueError(f"不認得的目標種類 {kind!r}，可用的有 ratio、log、local3d")
     res = []
     for j, r in enumerate((r1, r2)):
         u, e1, e2 = local_frame(r)

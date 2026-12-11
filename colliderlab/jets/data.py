@@ -23,7 +23,7 @@ import numpy as np
 from colliderlab import kinematics as kin
 from colliderlab.paths import read_tree
 
-SEED = 2026  # 切分、訓練、重抽用的亂數種子（和 notebook 一樣）
+SEED = 2026  # 切分、訓練、重抽用的亂數種子（和解答 notebook 一樣）
 
 # 粒子種類（ptype）：0 光子、1 電子、2 μ 子、3 帶電強子、4 中性強子
 PARTICLE_TYPE_NAMES = ["photon", "electron", "muon", "charged hadron", "neutral hadron"]
@@ -50,7 +50,7 @@ class JetData:
     jpt: np.ndarray          # 噴流的 pT [GeV]
     jenergy: np.ndarray      # 噴流的能量（粒子 |p| 的總和）[GeV]
     jmass: np.ndarray        # 噴流的質量 [GeV]
-    hbb_particles: dict      # H→bb 檔的原始粒子（float64），用來和原 notebook 的 get_jet_image 比對
+    hbb_particles: dict      # H→bb 檔的原始粒子（float64），用來和老師的 notebook 的 get_jet_image 比對
 
 
 @dataclass
@@ -60,7 +60,7 @@ class Split:
     train: np.ndarray
     val: np.ndarray
     test: np.ndarray
-    train_small: np.ndarray  # M0 用：每類 7,000 個訓練噴流（和原本 10k × 70% 一樣）
+    train_small: np.ndarray  # M0 用：每類 7,000 個訓練噴流（老師的 notebook 每類用 10k 個，其中 70% 訓練）
 
 
 def load_jet_data() -> JetData:
@@ -134,8 +134,8 @@ def particle_type(code: np.ndarray) -> np.ndarray:
 def split_jets(labels: np.ndarray, seed: int = SEED, n_small: int = 7000) -> Split:
     """固定的 train / validation / test = 70 / 15 / 15 切分，兩類各一半。
 
-    下面每一步用 rng 的順序都照 notebook（先 H→bb、後輕夸克各洗牌一次，再 train、val、test 各洗牌一次，
-    最後抽小訓練集）；順序一換，切出來的噴流就和 notebook 不一樣。
+    下面每一步用 rng 的順序都照解答 notebook（先 H→bb、後輕夸克各洗牌一次，再 train、val、test 各洗牌一次，
+    最後抽小訓練集）；順序一換，切出來的噴流就和解答 notebook 不一樣。
     """
     rng = np.random.default_rng(seed)
     train_parts, val_parts, test_parts = [], [], []

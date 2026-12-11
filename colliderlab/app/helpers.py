@@ -17,7 +17,6 @@ from __future__ import annotations
 
 import json
 from dataclasses import dataclass
-from pathlib import Path
 
 import numpy as np
 
@@ -62,7 +61,7 @@ def headline_ditau(results: dict) -> dict:
 
 
 def headline_jets(results: dict) -> dict:
-    """第一個分類器（M0，老師 notebook 的 CNN）和 validation AUC 最高的模型的 test AUC。"""
+    """第一個分類器（M0，老師的 notebook 裡的 CNN）和 validation AUC 最高的模型的 test AUC。"""
     table = results["results"]
     first = [name for name in table if name.startswith("M0")][0]
     best = results["best_by_validation"]
@@ -346,7 +345,7 @@ def event_info(setup: DitauSetup, name: str, position: int) -> dict:
 # ---------------------------------------------------------------- jets 頁
 
 def load_jets():
-    """讀 80,000 個噴流、切分、建好所有模型的輸入（jets.pipeline.prepare，約 20 秒）。"""
+    """讀 80,000 個噴流、切分、建好所有模型的輸入（jets.pipeline.prepare，20 秒以內）。"""
     from colliderlab.jets.pipeline import prepare
 
     return prepare()

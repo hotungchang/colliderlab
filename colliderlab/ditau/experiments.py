@@ -1,8 +1,8 @@
 """實驗 E0–E6 的設定、兩個對照組，和跑實驗的函數。
 
-每個實驗都接在前一個後面改一點（E1 和 E4 各改了兩件事）：
+每個實驗都接在前一個後面改一點（E1 改了兩件事；E4 一次換掉整套網路和訓練設定，對應作業的提示一）：
 
-    E0  原 notebook 的模型（6 個輸入、6→64→2、目標 gen_p/rec_p，跑滿 50 個 epoch）
+    E0  老師的 notebook 裡的模型（6 個輸入、6→64→2、目標 gen_p/rec_p，跑滿 50 個 epoch）
     E1  輸入和目標都標準化，改用 validation loss 最低的 epoch
     E2  加上 τ 的可見質量 rec_m
     E3  改用轉動不變的特徵（pT、η、Δφ、M_vis 等）
@@ -14,7 +14,7 @@
 
     baseline_results  對照組：不修正（REC 直接算 M）、固定縮放（p × mean(|p_gen|)/mean(|p_rec|)，用 train 算）
     train_experiment  做資料 → 用 train 的平均和標準差標準化 → 訓練 → 包成 TrainedModel
-    evaluate          在 test 上算 M(ττ) 和各項指標；validation 的 rms 用來選模型
+    evaluate          在 test 上算 M(ττ) 和各項指標；也算 validation 上的 rms（val_rms），比較模型時可以不看 test
     run_experiments   依序跑一組實驗（每個實驗開頭 torch.manual_seed(SEED)，彼此獨立）
 """
 from __future__ import annotations
@@ -114,7 +114,7 @@ def train_experiment(cfg: ExperimentConfig, train_mom: Momenta, val_mom: Momenta
     """做資料 → 標準化（只用 train 的平均和標準差）→ 訓練。回傳 (TrainedModel, hist)。
 
     標準化：x' = (x - mean_train(x)) / std_train(x)，目標同理；網路預測標準化後的目標。
-    seed 只有第 12 節換 seed 再訓練時才改。
+    seed 只有換 seed 再訓練（analysis.seed_test）時才改。
     """
     torch.manual_seed(seed)
     xtr, ytr = dataset(train_mom, cfg.feat, cfg.targ)

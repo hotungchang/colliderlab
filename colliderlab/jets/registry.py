@@ -2,7 +2,7 @@
 
 模型是一步一步改出來的（有幾步一次改了不只一件事）：
 
-    M0   老師 notebook 的 CNN（14k 個訓練噴流、30 epochs、用最後一個 epoch）
+    M0   老師的 notebook 裡的 CNN（14k 個訓練噴流、30 epochs、用最後一個 epoch）
     M1   同一個 CNN，用全部訓練資料（56k）+ early stopping，另外學習率遇到平台就減半（兩個都由 patience 開關）
     M2   較深的 CNN（4 層 conv + BatchNorm）+ 翻轉，batch 64 改成 128
     M3   M2 + 5 個 channel：帶電強子、光子、中性強子、輕子、帶電粒子數

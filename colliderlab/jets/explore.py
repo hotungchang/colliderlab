@@ -1,6 +1,6 @@
 """給互動 app 用的功能：看單一噴流、載入訓練好的模型、替任意噴流打分數、算 working point。
 
-notebook 沒有這些，是為了 app 加的；只讀資料和存好的模型，不會重新訓練。
+老師的 notebook 和解答 notebook 都沒有這些，是為了 app 加的；只讀資料和存好的模型，不會重新訓練。
 
     jet_image        單一噴流的影像（同 images.build_images 的規則，但只做一個噴流，很快）
     jet_particles    單一噴流的粒子表：種類、pT 比例 z、Δη、Δφ、電荷（照 pT 由大到小）

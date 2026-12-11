@@ -1,13 +1,14 @@
-"""分類用的神經網路（PyTorch）。四種，從老師 notebook 的 CNN 到 Particle Flow Network。
+"""分類用的神經網路（PyTorch）。四種，從老師的 notebook 裡的 CNN 到 Particle Flow Network。
 
-    NotebookCNN   原 notebook 的網路：Conv 32 -> MaxPool -> Linear 8192->64 -> 2（大部分參數在 8192->64 這層）
+    NotebookCNN   老師的 notebook 裡的網路：Conv 32 -> MaxPool -> Linear 8192->64 -> 2（大部分參數在 8192->64 這層）
     TagCNN        4 層 Conv + BatchNorm + ReLU，影像越來越小，最後接全連接層；可以在全連接層前面接噴流整體特徵
     MLP           最硬 10 個粒子用的全連接網路
     PFN           Particle Flow Network：每個粒子先通過同一個小網路 phi，全部加起來，再通過網路 F 分類
 
 PFN 是 score = F( sum_i phi(粒子 i) / 50, 噴流整體特徵 )。
 加法和粒子的順序無關，所以網路不用管粒子怎麼排；補 0 的粒子（mask = 0）不會加進去。
-除以 50 只是讓數值大小剛好。
+除以 50 只是讓數值大小剛好（50 和每個噴流的平均粒子數，約 42，差不多大）。
+改了這個數，存好的權重算出來的分數就會不同，而 cache 偵測不到這種改動，要自己刪掉 cache 重訓。
 
 所有網路輸出 2 個 logit（第 1 個是輕夸克、第 2 個是 H→bb），用 softmax 轉成機率。
 
@@ -21,7 +22,7 @@ from torch import nn
 
 
 class NotebookCNN(nn.Module):
-    """原 notebook 的 CNN。輸入：(batch, 1, 32, 32) 的影像。"""
+    """老師的 notebook 裡的 CNN。輸入：(batch, 1, 32, 32) 的影像。"""
 
     def __init__(self):
         super().__init__()
@@ -121,5 +122,5 @@ class PFN(nn.Module):
     def forward(self, x, mask, g):
         per_particle = self.phi(x)                          # (batch, 96, latent)
         per_particle = per_particle * mask.unsqueeze(-1)    # 補 0 的粒子乘 0
-        h = per_particle.sum(1) / 50.0                      # 對粒子加總
+        h = per_particle.sum(1) / 50.0                      # 對粒子加總；除以 50 的原因見檔案開頭
         return self.f(torch.cat([h, g], 1))

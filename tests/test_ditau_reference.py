@@ -62,7 +62,7 @@ def test_e0_alone_reproduces_reference(tmp_path, monkeypatch):
     outcome = run_experiments(data, ["E0"], on_done=lambda name, result, trained: save_trained(name, trained))
     reference = json.loads((REFERENCE_DIR / "task2_results.json").read_text(encoding="utf-8"))
     name = "E0 Baseline (notebook)"
-    drop = ("ceiling_rms", "rms_ci", "s68_ci")  # 這三項要等第 8、9 節的分析才有
+    drop = ("ceiling_rms", "rms_ci", "s68_ci")  # 這三項要等完美回歸和 bootstrap 的分析才有
     for method in (name, "Fixed scaling"):
         expected = {k: v for k, v in reference["results"][method].items() if k not in drop}
         compare(expected, outcome.results[method])
@@ -71,7 +71,7 @@ def test_e0_alone_reproduces_reference(tmp_path, monkeypatch):
 
 @pytest.mark.slow
 def test_e0_other_seed_reproduces_reference():
-    """第 12 節的 E0 換 seed 1 再訓練（約 35 秒），和 reference 的 e0_seeds[1] 一樣。"""
+    """換 seed 再訓練裡 E0 用 seed 1 的那一次（約 35 秒），和 reference 的 e0_seeds[1] 一樣。"""
     from colliderlab.ditau.analysis import rerun
     from colliderlab.ditau.data import load_columns, split_events, split_momenta
 

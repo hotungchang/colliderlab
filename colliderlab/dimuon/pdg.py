@@ -73,13 +73,13 @@ def load_reference() -> tuple[dict, str]:
 
 
 def fmt_pm(v, e) -> str:
-    """把 v ± e 寫成文字，誤差取兩位有效數字。"""
+    """把 v ± e 寫成文字，誤差取兩位有效數字。e 要大於 0（e = 0 時 log10 算不出來）。"""
     digits = max(0, 1 - int(np.floor(np.log10(e))))
     return f"{v:.{digits}f} ± {e:.{digits}f}"
 
 
 def fmt_br(v, e) -> str:
-    """分支比的文字：大於 0.1% 用百分比，否則用 × 10^k。"""
+    """分支比的文字：大於或等於 0.1% 用百分比，否則用 × 10^k。"""
     if v >= 1e-3:
         return f"({fmt_pm(100 * v, 100 * e)}) %"
     k = int(np.floor(np.log10(v)))

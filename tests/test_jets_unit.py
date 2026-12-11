@@ -145,7 +145,8 @@ def test_particles_sorted_by_pt_and_masked(toy):
 
 # ---------- models.py ----------
 
-def test_parameter_counts_match_the_notebook():
+def test_parameter_counts():
+    """NotebookCNN 的參數個數和老師的 notebook 裡的 CNN 一樣；TagCNN、PFN 是自己設計的網路，這裡固定它們的大小。"""
     assert count_parameters(models.NotebookCNN()) == 524_802
     assert count_parameters(models.TagCNN(1)) == 191_858
     assert count_parameters(models.PFN(13, 11)) == 69_506

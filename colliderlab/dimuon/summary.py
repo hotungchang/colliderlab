@@ -4,7 +4,7 @@
     peak_rows           每個峰一列：fit 的峰位 m ± δm、PDG 質量、訊號數、pull = (m - m_PDG) / δm
     z_range_syst        Z 的 fit 範圍系統誤差 = (最大 m_Z - 最小 m_Z) / 2
     relative_to_pdg     相對差 (m_fit / m_PDG - 1) × 1000 [‰]
-    build_results       全部放進一個 dict（和 notebook 存的 JSON 同樣的 key）
+    build_results       全部放進一個 dict（和解答 notebook 存的 JSON 同樣的 key）
     table_lines 等      印在畫面上的文字
 """
 from __future__ import annotations
@@ -62,6 +62,8 @@ def peak_rows(fits: dict, reference: dict) -> list[dict]:
 def z_range_syst(z_variants: dict) -> float:
     """Z 峰位的 fit 範圍系統誤差：不同 fit 範圍得到的 m_Z 裡，最大和最小差的一半 [GeV]。
 
+    z_variants 是 resonances.z_range_variants 的結果，分析裡只有 Z_VARIANT_RANGES 那五個範圍，
+    不含 nominal fit 的 80–102 GeV（nominal 的 m_Z 沒有算進最大、最小）。
     只反映結果對 fit 範圍有多敏感，不包含其他來源（例如動量刻度、峰形的選擇）。
     """
     masses = np.array([f.p["m_z"] for f in z_variants.values()])
@@ -97,7 +99,10 @@ def relative_to_pdg(rows: list[dict], z_syst: float) -> dict:
 
 def build_results(source: str, rows: list[dict], z_syst: float, z_variants: dict, fits: dict, tail_check: dict,
                   single_cb) -> dict:
-    """要存成 JSON 的所有數字。key 和 notebook 存的 task1_results.json 一樣。"""
+    """要存成 JSON 的所有數字。key 和解答 notebook 存的 task1_results.json（tests/reference/）一樣。
+
+    fit_quality 和 jpsi_model_choice 裡的 D 是 Poisson deviance，圖上寫的 Poisson χ² 就是它。
+    """
     z_masses = {}  # "lo-hi" -> [m_Z, 誤差]
     for (lo, hi), f in z_variants.items():
         z_masses[f"{lo}-{hi}"] = [f.p["m_z"], f.e["m_z"]]

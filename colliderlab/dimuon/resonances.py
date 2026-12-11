@@ -1,8 +1,8 @@
 """每個質量區間的 fit：模型（density）、起始值、限制，和它們的變化版本。
 
 每個函數吃整個質量 array，在 [lo, hi] 分成 nbins 格做 binned fit，回傳已經 run() 過的 BinnedFit。
-lo、hi、nbins 的預設值就是 notebook 的值；改它們就能換 fit 範圍和分格（互動 app 會用到）。
-起始值和限制照 notebook，不隨 lo、hi 改變（除了背景的起始值，它由資料算）。
+lo、hi、nbins 的預設值就是解答 notebook 用的值；改它們就能換 fit 範圍和分格（互動 app 會用到）。
+起始值和限制照解答 notebook，不隨 lo、hi 改變（除了背景的起始值，它由資料算）。
 
 區間和模型：
 
@@ -193,7 +193,10 @@ Z_VARIANT_RANGES = [(76, 106), (78, 104), (82, 100), (84, 98), (86, 96)]
 
 
 def z_range_variants(masses, reference: dict, ranges=Z_VARIANT_RANGES, bin_width: float = 0.5) -> dict:
-    """換不同的 fit 範圍重做 Z 的 fit：回傳 {(lo, hi): BinnedFit}，格寬都是 bin_width [GeV]。"""
+    """換不同的 fit 範圍重做 Z 的 fit：回傳 {(lo, hi): BinnedFit}，格寬都是 bin_width [GeV]。
+
+    預設的 Z_VARIANT_RANGES 只有這五個範圍，不含 nominal fit 的 80–102 GeV。
+    """
     fits = {}
     for lo, hi in ranges:
         nbins = int(round((hi - lo) / bin_width))

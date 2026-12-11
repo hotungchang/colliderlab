@@ -5,6 +5,9 @@
 
 符號：N 是事件數，m 是峰的位置，σ 是解析度，Γ 是自然寬度。
 
+注意兩個 n：函數參數裡的小寫 `n` 是事件數 N；Crystal Ball 尾巴的指數在公式裡也叫 n，
+但在這裡的參數名稱是 `power`。fit 的參數表（resonances.py 的 P["n"]）裡的 "n" 則是尾巴的指數。
+
     exp_poly         背景 exp(c0 + c1*t + c2*t^2 + ...)
     gaussian         Gaussian 峰
     voigt            Breit-Wigner 和 Gaussian 的 convolution

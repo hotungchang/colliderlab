@@ -85,6 +85,10 @@ def split_events(columns: dict[str, np.ndarray], seed: int = SEED) -> DitauData:
     n = len(columns["rec_px1"])
     gen_names = ["gen_px1", "gen_py1", "gen_pz1", "gen_px2", "gen_py2", "gen_pz2"]
     gen_key = np.stack([columns[name] for name in gen_names], axis=1)  # 每個事件一列，6 個數
+    # np.unique 找出不同的列（axis=0）：
+    #   group[i]      第 i 個事件屬於第幾組（return_inverse）
+    #   group_size[g] 第 g 組有幾個事件（return_counts）
+    # 例：5 個事件的 GEN 是 A、B、A、C、B → group = [0, 1, 0, 2, 1]，group_size = [2, 2, 1]
     _, group, group_size = np.unique(gen_key, axis=0, return_inverse=True, return_counts=True)
     group = group.ravel()
     n_groups = len(group_size)
@@ -92,19 +96,22 @@ def split_events(columns: dict[str, np.ndarray], seed: int = SEED) -> DitauData:
     rng = np.random.default_rng(seed)
     g_order = rng.permutation(n_groups)  # 組別的隨機順序
     cum = np.cumsum(group_size[g_order]) / n  # 到每一組（含）為止的事件比例
+    # part_in_order 是照 g_order 的「位置」排的：第 k 個位置的組分到哪一份
     part_in_order = np.full(n_groups, 2)  # 0 train、1 val、2 test；先全部當 test
     part_in_order[cum <= 0.85] = 1
     part_in_order[cum <= 0.70] = 0
+    # 換回「組 → 份」。例：g_order = [2, 0, 1] 表示位置 0 放的是組 2、位置 1 是組 0、位置 2 是組 1；
+    # part_in_order = [0, 0, 2] 時，這行得到 part_of_group[2] = 0、[0] = 0、[1] = 2，也就是 [0, 2, 0]
     part_of_group = np.empty(n_groups, int)
-    part_of_group[g_order] = part_in_order  # 換回原本的組別編號
-    event_part = part_of_group[group]
+    part_of_group[g_order] = part_in_order
+    event_part = part_of_group[group]  # 每個事件跟著它的組分到同一份
 
     index = {}
     for j, name in enumerate(PART_NAMES):
         events = np.where(event_part == j)[0]
         index[name] = rng.permutation(events)
     for a, b in (("train", "val"), ("train", "test"), ("val", "test")):
-        assert not set(group[index[a]]) & set(group[index[b]]), "a GEN group is split"
+        assert not set(group[index[a]]) & set(group[index[b]]), "有一組 GEN 一樣的事件被分到兩份裡"
     return DitauData(columns, index, group, group_size)
 
 

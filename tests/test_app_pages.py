@@ -158,7 +158,7 @@ def test_ditau_page_event_view_follows_the_event_number_and_method():
     assert len(rows) == 6 and list(rows["動量"][:3]) == ["REC", "corrected", "GEN"]
     at.selectbox[0].select("REC (no correction)").run()
     shown = {m.label: float(m.value) for m in at.metric}
-    assert shown["M(ττ)：REC (no correction) 修正後 [GeV]"] == shown["M(ττ)：REC [GeV]"]
+    assert shown["M(ττ)：REC (no correction) [GeV]"] == shown["M(ττ)：REC [GeV]"]
 
 
 def test_ditau_page_random_button_changes_the_event():

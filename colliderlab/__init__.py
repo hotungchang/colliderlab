@@ -12,6 +12,13 @@
     colliderlab.paths        資料檔和結果檔放在哪裡、怎麼讀寫
     colliderlab.style        圖的共同樣式
     colliderlab.cli          命令列入口：python -m colliderlab <子命令>
+
+程式的註解裡提到三種 notebook：
+
+    老師的 notebook   notebooks/original/：老師給的三個練習作業，原檔沒有改過
+    解答 notebook     作業階段寫的 Task1/2/3_solution，沒有放進 repo；它們的輸出存在 tests/reference/，
+                      套件算出的結果拿來和這些輸出比對
+    示範 notebook     notebooks/01–03：一步一步呼叫這個套件的函數
 """
 
 __version__ = "0.1.0"

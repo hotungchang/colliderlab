@@ -8,7 +8,8 @@
 import sys
 from pathlib import Path
 
-# 讓 `streamlit run colliderlab/app/main.py` 也找得到 colliderlab 套件（repo 最上層 = 往上三層）
+# 讓 `streamlit run colliderlab/app/main.py` 也找得到 colliderlab 套件。
+# parents[0] 是 app/、parents[1] 是 colliderlab/、parents[2] 是 repo 最上層。
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 import streamlit as st  # noqa: E402

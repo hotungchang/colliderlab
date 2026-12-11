@@ -1,4 +1,4 @@
-"""第 12–14 節的三張圖。每個函數建立並回傳 matplotlib Figure，不存檔、不 show（存檔交給 style.save_figure）。
+"""Task 2 的三張圖。每個函數建立並回傳 matplotlib Figure，不存檔、不 show（存檔交給 style.save_figure）。
 
     plot_mass_comparison  M(ττ) 分佈比較（REC、固定縮放、E0、E4、E6）
     plot_rms_bars         每個方法的 rms 與 σ68，黑色短線是用完美回歸的 rms
@@ -48,7 +48,10 @@ def plot_mass_comparison(results: dict[str, dict], masses: dict[str, np.ndarray]
 
 
 def _rms_label_x(r: dict) -> float:
-    """rms 數字的位置：預設貼在橫條右端；如果黑色短線（完美回歸的 rms）剛好在那裡，就放到短線右邊。"""
+    """rms 數字的位置：預設貼在橫條右端；如果黑色短線（完美回歸的 rms）剛好在那裡，就放到短線右邊。
+
+    0.4、0.5、3.0、0.7 [GeV] 是照現在的結果調出來的間距，結果變了可能要重調。
+    """
     x = r["rms"] + 0.4
     ceiling = r.get("ceiling_rms")
     if ceiling is not None and x - 0.5 <= ceiling <= x + 3.0:
@@ -70,7 +73,7 @@ def plot_rms_bars(results: dict[str, dict]):
     ceil_y = [yy + 0.18 for yy, n in zip(y, names) if "ceiling_rms" in results[n]]
     ceil_x = [results[n]["ceiling_rms"] for n in names if "ceiling_rms" in results[n]]
     ax.plot(ceil_x, ceil_y, "k|", ms=11, mew=2.5, label="rms with the exact target")
-    ax.set_xlim(0, 39)  # 右邊留空間給最長那條的數字
+    ax.set_xlim(0, 39)  # 右邊留空間給最長那條的數字；上限是照現在的結果定的，超過 39 GeV 的橫條和數字會被切掉
     ax.set_yticks(y)
     ax.set_yticklabels(names, fontsize=12)
     ax.set_xlabel("Width of the M(ττ) distribution [GeV] (test set)")

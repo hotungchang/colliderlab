@@ -1,12 +1,15 @@
 """把整個分析串起來：讀資料 → 切分 → baseline → 訓練（或讀 cache）所有模型 → AUC 和誤差 → 結果表。
 
-步驟的順序照 notebook：亂數是一路依序用下去的，順序換了，重訓出來的模型就和 notebook 對不起來。
+步驟的順序照解答 notebook：亂數是一路依序用下去的，順序換了，重訓出來的模型就和解答 notebook 的結果對不起來。
 
     1. prepare             資料、切分、整體特徵、影像、粒子表
     2. run_baselines       只用噴流質量、只用輕子的 AUC
     3. run_models          M0–M6，再來 M0L、M1L（「訓練更久」，不放進結果總表）
     4. bootstrap_errors    每個模型的 AUC 誤差（同一組重抽）
-    5. results_dict        存成 task3_results.json 的內容
+    5. compute_extras      其他要存的數字（老師的 notebook 的 AUC 公式、影像檢查、輕子比例…）
+    6. results_dict        存成 task3_results.json 的內容
+
+1–5 在 run() 裡依序呼叫；results_dict 由 cli.py 在存檔時呼叫。
 """
 from __future__ import annotations
 
@@ -54,7 +57,7 @@ class Prepared:
     split: Split
     features: np.ndarray      # (n_jets, 11) 噴流整體特徵
     inputs: ModelInputs
-    pixels: images.PixelMap
+    pixels: images.PixelMap   # 每個粒子的像素；目前分析和 app 都沒有用到（影像在 inputs 裡已經建好）
 
 
 @dataclass
@@ -87,7 +90,7 @@ def copy_cache(full_dir: Path, keys: list) -> None:
 
 
 def prepare() -> Prepared:
-    """讀資料，算切分、整體特徵、影像和粒子表（約 1 分鐘）。"""
+    """讀資料，算切分、整體特徵、影像和粒子表（20 秒以內）。"""
     data = load_jet_data()
     split = split_jets(data.labels)
     features = physics.global_features(data)
@@ -147,7 +150,7 @@ def bootstrap_errors(prep: Prepared, analysis: Analysis) -> None:
 
 
 def compute_extras(prep: Prepared, analysis: Analysis) -> None:
-    """其他要存的數字：notebook 的錯誤 AUC 公式、影像檢查、train 的輕子比例、方框比例、被截斷的噴流比例。"""
+    """其他要存的數字：老師的 notebook 的錯誤 AUC 公式、影像檢查、train 的輕子比例、方框比例、被截斷的噴流比例。"""
     data, split, labels = prep.data, prep.split, prep.data.labels
     ex = analysis.extras
     ex["image_check_max_diff"] = float(images.image_check_max_diff(data, prep.inputs.img1))
@@ -179,7 +182,7 @@ def run(keys: list | None = None, retrain: bool = False) -> Analysis:
 
 
 def results_dict(analysis: Analysis) -> dict:
-    """task3_results.json 的內容（key 和 notebook 存的一樣）。"""
+    """task3_results.json 的內容（key 和解答 notebook 存的一樣）。"""
     prep = analysis.prepared
     ex = analysis.extras
     return dict(

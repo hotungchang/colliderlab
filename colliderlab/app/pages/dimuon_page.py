@@ -2,6 +2,8 @@
 import sys
 from pathlib import Path
 
+# 單獨用 streamlit run 打開這一頁時，讓它找得到 colliderlab 套件：parents[3] 是 repo 最上層
+# （pages/ → app/ → colliderlab/ → repo）。從 main.py 啟動時 main.py 已經加過，這行沒有作用。
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 
 import matplotlib.pyplot as plt  # noqa: E402

@@ -1,6 +1,7 @@
 """訓練神經網路，並把每個模型的結果存成 cache（重跑時直接讀，不用再訓練）。
 
-訓練的做法：每個 epoch 算 validation loss 和 AUC，留下 validation loss 最低的權重。
+訓練的做法：每個 epoch 算 validation loss 和 AUC，留下 validation loss 最低的權重（keep="best"）。
+keep="last"（M0、M0L）用最後一個 epoch 的權重；這時 best_epoch 只是記錄 validation loss 最低的 epoch，不是用的那個。
 validation loss 停住就把學習率減半（ReduceLROnPlateau），連續 `patience` 個 epoch 沒進步就停（early stopping）。
 影像模型（M2–M4）每個 batch 有一半機率翻轉 Δη、一半機率翻轉 Δφ（物理上是對稱的）。
 loss 是 cross-entropy：L = -(1/N) * sum log p(正確的類別)。
@@ -9,7 +10,7 @@ cache：每個模型三個檔案放在 results/task3_cache/（或 COLLIDERLAB_RE
 M*.pt（權重）、M*_scores.npy（test 的分數）、M*.json（設定、訓練曲線、結果；最後才寫，代表這個模型做完了）。
 訓練設定或參數數量改了會自動重訓；其他改動（dropout、seed、影像範圍、channel、粒子特徵）偵測不到，要自己刪掉那個模型的檔案。
 
-原 notebook 的 CNN 偶爾第一個 epoch 就卡住：每個噴流的輸出都一樣（AUC 0.5），大概是所有 ReLU 都輸出 0。
+老師的 notebook 裡的 CNN 偶爾第一個 epoch 就卡住：每個噴流的輸出都一樣（AUC 0.5），大概是所有 ReLU 都輸出 0。
 偵測到的話就換一個 seed 重來（最多 3 次），重來的次數記在 `restarts`。
 
 函數 → 步驟：
@@ -84,7 +85,7 @@ def predict(model: nn.Module, kind: str, ids: np.ndarray, inputs: ModelInputs, b
 def validation_loss(labels: np.ndarray, p: np.ndarray) -> float:
     """cross-entropy：-mean(log p(正確的類別))；加 1e-9 避免 log(0)。
 
-    訓練時的 loss 是 nn.CrossEntropyLoss 從 logits 算的；這裡從機率算，p 極接近 0 或 1 時兩者會差一點（和 notebook 一樣）。
+    訓練時的 loss 是 nn.CrossEntropyLoss 從 logits 算的；這裡從機率算，p 極接近 0 或 1 時兩者會差一點（解答 notebook 也是從機率算）。
     """
     p_correct = np.where(labels == 1, p, 1 - p)  # H→bb 用 p，輕夸克用 1 - p
     return float(-np.mean(np.log(p_correct + 1e-9)))
@@ -212,7 +213,7 @@ def train_and_save(spec: ModelSpec, ctx: TrainContext, train_ids: np.ndarray, ma
         ctx.log(f"  [{spec.name}] output is identical for every jet after epoch 1 (dead network) - "
                 f"restarting with seed {SEED + 1000 * (restart + 1)}")
     if model is None:
-        raise RuntimeError(f"{spec.name}: network died in all {max_restarts + 1} attempts")
+        raise RuntimeError(f"{spec.name}：試了 {max_restarts + 1} 次，網路每次都在第 1 個 epoch 卡住")
     extra = dict(params=count_parameters(model), epochs_run=len(hist["val"]), best_epoch=hist["best_epoch"],
                  train_seconds=time.time() - t0, restarts=restart)
     scores = predict(model, spec.kind, ctx.split.test, ctx.inputs)

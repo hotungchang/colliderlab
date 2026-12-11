@@ -1,6 +1,6 @@
 """Task 1 的整個分析流程：把所有 fit 依序做完，收在一個 Analysis 裡。
 
-流程（對應 notebook 的第 4–9 節）：
+流程：
     ω/φ → J/ψ/ψ(2S)（nominal、n 固定的檢查、第一次嘗試的單一 Crystal Ball）→ Υ → Z（和換範圍的版本）
     → 結果總表 → 和 PDG 比較
 

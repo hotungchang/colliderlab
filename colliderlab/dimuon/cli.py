@@ -16,10 +16,13 @@ REGIONS = ["omega_phi", "charmonium", "upsilon", "z", "all"]
 
 def register(subparsers) -> None:
     """把 dimuon 子命令加進 colliderlab 的命令列。"""
-    parser = subparsers.add_parser("dimuon", help="Task 1：dimuon 質量譜、各峰的 fit、和 PDG 比較",
-                                   description="重現 Task 1：每個區間的 binned Poisson fit，存圖和 task1_results.json。")
+    parser = subparsers.add_parser(
+        "dimuon", help="Task 1：dimuon 質量譜、各峰的 fit、和 PDG 比較（約 20 秒）",
+        description="Task 1：每個區間做 binned Poisson fit，存 7 張圖和 results/task1_results.json，"
+                    "印出結果表。全部做完約 20 秒。")
     parser.add_argument("--region", choices=REGIONS, default="all",
-                        help="只做一個區間（omega_phi、charmonium、upsilon、z），圖存到 results/partial/；預設 all 是全部")
+                        help="只做一個區間（omega_phi、charmonium、upsilon、z，約 7 秒），圖存到 results/partial/；"
+                             "預設 all 是全部")
     parser.set_defaults(func=run)
 
 

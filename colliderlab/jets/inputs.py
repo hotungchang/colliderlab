@@ -60,4 +60,4 @@ def make_inputs(kind: str, ids: np.ndarray, inputs: ModelInputs) -> tuple:
         return (to_tensor(inputs.top[ids]),)
     if kind == "pfn":
         return to_tensor(inputs.part[ids]), to_tensor(inputs.mask[ids]), to_tensor(inputs.g_std[ids])
-    raise ValueError(kind)
+    raise ValueError(f"不認得的輸入種類 {kind!r}，可用的有 img1、img5、img5+g、top10、pfn")

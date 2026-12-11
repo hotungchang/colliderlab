@@ -2,6 +2,8 @@
 import sys
 from pathlib import Path
 
+# 單獨用 streamlit run 打開這一頁時，讓它找得到 colliderlab 套件：parents[3] 是 repo 最上層
+# （pages/ → app/ → colliderlab/ → repo）。從 main.py 啟動時 main.py 已經加過，這行沒有作用。
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 
 import streamlit as st  # noqa: E402
@@ -10,9 +12,9 @@ from colliderlab.app import helpers  # noqa: E402
 
 st.title("colliderlab：對撞機資料分析")
 st.write(
-    "這個套件用三組模擬的對撞機資料做三個分析：μ子對的 invariant mass 譜和峰的 fit（Task 1）、"
-    "用小型 neural network 修正 H→ττ 的質量重建（Task 2）、用 CNN 和 Particle Flow Network "
-    "分辨 H→bb 和輕夸克的 jet（Task 3）。"
+    "這個套件用三組對撞機資料做三個分析：μ子對的 invariant mass 譜和峰的 fit（Task 1，CMS 實驗公開的真實資料）、"
+    "用小型 neural network 修正 H→ττ 的質量重建（Task 2，模擬資料）、用 CNN 和 Particle Flow Network "
+    "分辨 H→bb 和輕夸克的 jet（Task 3，模擬資料）。"
     "左邊的頁面可以自己改參數重跑，下面是三個分析的主要結果。")
 st.caption("下面的數字都是直接讀 results/ 資料夾裡的 JSON 結果檔，不是寫死在程式裡。")
 

@@ -51,6 +51,7 @@ def test_split_sizes_and_labels(analysis):
 
 
 def test_fast_images_agree_with_original_function(analysis):
+    """快速版影像和老師的 notebook 的 get_jet_image 的最大差（compute_extras 算的）等於上次記下的值，約 3e-8。"""
     assert analysis.extras["image_check_max_diff"] == pytest.approx(2.8648446281920315e-08, rel=1e-9)
 
 

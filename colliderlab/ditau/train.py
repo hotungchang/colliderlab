@@ -1,10 +1,11 @@
 """訓練迴圈：mini-batch、MSE loss、Adam / AdamW、cosine 學習率、early stopping。
 
 每個 epoch 先用 torch.randperm 打亂 train 的順序再切成 batch；dropout 也用 torch 的亂數。
-這兩個地方用亂數的順序會影響結果，改了就和 notebook 的數字對不起來。
+這兩個地方用亂數的順序會影響結果，改了就和解答 notebook 的數字（tests/reference/）對不起來。
 
 每個 epoch 算一次 validation loss，留下最低的那組權重（keep="best"）；
-keep="last" 則用最後一個 epoch 的權重（E0 照原 notebook 這樣做）。
+keep="last" 則用最後一個 epoch 的權重（E0 照老師的 notebook 這樣做）。
+keep="last" 時 hist["best_epoch"] 只是記錄 validation loss 最低的 epoch，實際用的權重是最後一個 epoch 的。
 patience 個 epoch 沒有進步就提早結束。
 """
 from __future__ import annotations
@@ -23,6 +24,7 @@ def train(model: nn.Module, xtr: np.ndarray, ytr: np.ndarray, xva: np.ndarray, y
 
     loss = mean((model(x) - y)^2)（MSE）；wd > 0 用 AdamW（weight decay），否則用 Adam。
     hist["train"]、hist["val"] 是每個 epoch 的 loss，hist["best_epoch"] 是 validation loss 最低的 epoch（從 1 算起）。
+    keep="last" 時 best_epoch 也是這樣算，但回傳的 model 是最後一個 epoch 的權重。
     """
     xtr_t = torch.as_tensor(xtr, dtype=torch.float32)
     ytr_t = torch.as_tensor(ytr, dtype=torch.float32)
@@ -71,7 +73,7 @@ def train(model: nn.Module, xtr: np.ndarray, ytr: np.ndarray, xva: np.ndarray, y
             if patience and bad >= patience:
                 break
     if best_state is None:
-        raise RuntimeError("validation loss is NaN")
+        raise RuntimeError("每個 epoch 的 validation loss 都是 NaN，沒有可以留下的權重")
     if keep == "best":
         model.load_state_dict(best_state)
     hist["best_epoch"] = best_epoch

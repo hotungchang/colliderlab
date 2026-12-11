@@ -28,7 +28,7 @@ class DimuonData:
 def pair_mass(columns: dict[str, np.ndarray]) -> np.ndarray:
     """從欄位 px1…pz2 算每一對的 invariant mass [GeV]。
 
-    資料是 float32，先用 float32 算（和原本的 notebook 一樣），最後才轉成 float64 去做 fit。
+    資料是 float32，先用 float32 算（老師的 notebook 和解答 notebook 都是這樣），最後才轉成 float64 去做 fit。
     """
     p1 = kinematics.stack_momentum(columns["px1"], columns["py1"], columns["pz1"])
     p2 = kinematics.stack_momentum(columns["px2"], columns["py2"], columns["pz2"])

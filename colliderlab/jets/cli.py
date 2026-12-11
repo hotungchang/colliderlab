@@ -1,6 +1,6 @@
 """命令列：`python -m colliderlab jets [--models M0 M2 ...] [--retrain]`。
 
-預設跑全部模型：有 cache（results/task3_cache/）就直接讀，沒有就訓練（全部重訓約 40 分鐘）；
+預設跑全部模型：有 cache（results/task3_cache/）就直接讀（約 1 分鐘），沒有就訓練（全部重訓約 50 分鐘）；
 再畫全部的圖、存 results/task3_results.json 和 results/task3_training_log.txt。
 
 加了 --models（只跑一部分）時，所有輸出（圖、JSON、訓練記錄、cache）都寫到 results/partial/，
@@ -16,12 +16,16 @@ MODEL_KEYS = ["M0", "M1", "M2", "M3", "M4", "M5", "M6", "M0L", "M1L"]
 
 def register(subparsers: Any) -> None:
     """把 `jets` 子命令加進主程式。"""
-    parser = subparsers.add_parser("jets", help="H→bb fat jet 和輕夸克 jet 的分類（Task 3）",
-                                   description="訓練（或讀 cache）CNN、MLP、Particle Flow Network，畫圖，存結果。")
+    parser = subparsers.add_parser(
+        "jets", help="Task 3：H→bb fat jet 和輕夸克 jet 的分類（讀 cache 約 1 分鐘；--retrain 約 50 分鐘）",
+        description="Task 3：訓練（或讀 cache）CNN、MLP、Particle Flow Network，存 5 張圖和 "
+                    "results/task3_results.json。讀 cache 約 1 分鐘；--retrain 全部重訓約 50 分鐘。")
     parser.add_argument("--models", nargs="+", choices=MODEL_KEYS, metavar="M",
                         help=f"只跑這幾個模型（預設全部）：{' '.join(MODEL_KEYS)}；所有輸出寫到 results/partial/，"
                              "不動 results/ 裡完整執行的檔案")
-    parser.add_argument("--retrain", action="store_true", help="不讀 cache，從頭重新訓練並覆蓋 cache")
+    parser.add_argument("--retrain", action="store_true",
+                        help="不讀 cache，從頭重新訓練，並覆蓋 results/task3_cache/ 裡的 cache（全部重訓約 50 分鐘）；"
+                             "和 --models 一起用時，只覆蓋 results/partial/task3_cache/ 裡那幾個模型的 cache")
     parser.set_defaults(func=run)
 
 

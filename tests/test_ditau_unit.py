@@ -167,6 +167,7 @@ def test_mlp_parameter_count_of_e0():
 
 
 def test_train_fits_a_linear_function_and_keeps_best_epoch():
+    """學得會線性函數，而且 hist["best_epoch"] 指向 validation loss 最低的 epoch（這裡沒有直接檢查留下來的權重）。"""
     torch.manual_seed(0)
     x = np.random.default_rng(0).normal(size=(2000, 3))
     y = x @ np.array([[1.0], [-2.0], [0.5]])

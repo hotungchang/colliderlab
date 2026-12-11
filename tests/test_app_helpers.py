@@ -17,7 +17,6 @@ from colliderlab.dimuon import resonances  # noqa: E402
 from colliderlab.paths import results_dir  # noqa: E402
 
 
-
 @pytest.fixture(scope="module")
 def pdg_reference():
     return helpers.load_pdg()[0]
@@ -103,7 +102,8 @@ def test_default_region_fit_equals_the_results_json(region, masses, pdg_referenc
     assert (summary["deviance"], summary["ndf"]) == pytest.approx(tuple(results["fit_quality"][region]), rel=1e-9)
 
 
-def test_different_regions_give_different_masses(masses, pdg_reference):
+def test_region_fits_find_phi_and_z_near_their_masses(masses, pdg_reference):
+    """ω/φ 區間 fit 出的 φ 質量和 Z 區間 fit 出的 Z 質量，都在已知值附近。"""
     fits = {}
     for region in ("omega_phi", "z"):
         _, lo, hi, nbins, _, _ = helpers.REGIONS[region]

@@ -10,7 +10,7 @@
     bootstrap_indices  從 test 的 N 個噴流重抽 1,000 次（可以重複抽），每次抽 N 個；每個模型用同一組重抽
     auc_error95        每次重抽重算 AUC，取中間 95% 的範圍（第 2.5 到 97.5 百分位），誤差 = 範圍的一半
     roc_points         ROC 曲線：(背景效率 ε_q, 訊號效率 ε_s)；背景排斥 1/ε_q
-    notebook_auc_formula  原 notebook 的「AUC」公式：對 threshold 積分，其實不是 AUC（會大於 1）
+    notebook_auc_formula  老師的 notebook 裡的「AUC」公式：對 threshold 積分，其實不是 AUC（會大於 1）
 """
 from __future__ import annotations
 
@@ -61,10 +61,10 @@ def roc_points(labels: np.ndarray, score: np.ndarray) -> tuple[np.ndarray, np.nd
 
 
 def notebook_auc_formula(labels: np.ndarray, probability: np.ndarray) -> float:
-    """原 notebook 的「AUC」：對 threshold t 從 -1 到 1 積分 H→bb 的效率（梯形法，間隔 0.02）。
+    """老師的 notebook 裡的「AUC」：對 threshold t 從 -1 到 1 積分 H→bb 的效率（梯形法，間隔 0.02）。
 
     score = p(H→bb) - p(q) = 2p - 1。這個積分不是 AUC（同一個 CNN 會得到 1.52，AUC 不可能大於 1）；
-    這裡只是為了重現 notebook 指出的錯誤。
+    這裡算它只是為了在結果裡說明這個公式的問題，分析用的是 auc_score。
     """
     s = 2 * probability - 1
     eff = [np.mean(s[labels == 1] > t) for t in np.linspace(-1, 1, 101)]

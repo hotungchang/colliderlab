@@ -1,17 +1,17 @@
 """Task 2 的完整流程：讀資料 → 訓練 E0–E6 → 分析 → 畫圖 → 存結果。
 
-CLI（cli.py）只負責解析參數，真正的工作在這裡。流程對應 notebook 的各節：
+CLI（cli.py）只負責解析參數，真正的工作在這裡。步驟依序是：
 
-    1  讀資料、切分            data.split_events
-    2  對照組                  experiments.baseline_results
-    5–6 跑實驗                 experiments.run_experiments（每個實驗跑完存訓練記錄和網路）
-    8  完美回歸                analysis.perfect_regression
-    9  bootstrap               analysis.bootstrap_widths
-    10 輸入的影響              analysis.input_test（只有跑全部實驗時才做）
-    11 E6 的方向               analysis.direction_report（要有 E6 才做）
-    12 換 seed 再訓練          analysis.seed_test（跑全部實驗、沒有 --skip-seeds 時才做，約 15 分鐘）
-    13–15 三張圖               plots
-    16 存結果                  results/task2_results.json
+    讀資料、切分            data.split_events
+    對照組                  experiments.baseline_results
+    跑實驗                  experiments.run_experiments（每個實驗跑完存訓練記錄和網路）
+    完美回歸                analysis.perfect_regression
+    bootstrap               analysis.bootstrap_widths
+    輸入的比較              analysis.input_test（只有跑全部實驗時才做）
+    E6 的方向               analysis.direction_report（要有 E6 才做）
+    換 seed 再訓練          analysis.seed_test（跑全部實驗、沒有 --skip-seeds 時才做，約 15 分鐘）
+    三張圖                  plots
+    存結果                  results/task2_results.json
 """
 from __future__ import annotations
 
@@ -29,7 +29,7 @@ LOG_NAME = "task2_training_log.txt"
 
 
 def results_table(results: dict[str, dict]) -> list[str]:
-    """第 7 節的結果表（test set）。"""
+    """各方法的結果表（test set；最後一欄是 validation 的 rms）。"""
     lines = [f"{'method':32s}{'mean':>8s}{'rms':>8s}{'rms/mean':>10s}{'σ68':>8s}{'τ-p rms':>9s}{'τ-p σ68':>9s}"
              f"{'val rms':>9s}"]
     for name, r in results.items():
@@ -39,7 +39,7 @@ def results_table(results: dict[str, dict]) -> list[str]:
 
 
 def bootstrap_table(masses: dict, width_ci: dict) -> list[str]:
-    """第 9 節的表：每個方法的 rms、σ68 和它們的 95% 區間。"""
+    """bootstrap 的表：每個方法的 rms、σ68 和它們的 95% 區間。"""
     lines = [f"{'method':32s}{'rms':>7s}{'95% interval':>17s}{'σ68':>8s}{'95% interval':>17s}"]
     for name, m in masses.items():
         ci = width_ci[name]
@@ -67,9 +67,10 @@ def run_task2(experiments: list[str] | None = None, log: Callable[[str], None] =
               skip_seeds: bool = False) -> dict:
     """跑完整流程。experiments 是要跑的實驗代號（例如 ["E0", "E3"]），None 代表全部。
 
-    只跑一部分實驗時，需要被跳過的實驗的分析會省略，所有輸出（JSON、圖、訓練記錄、cache）都寫進
-    results/partial/，檔名和完整執行一樣，不會動到 results/ 裡完整執行的檔案。
-    skip_seeds=True 不做第 12 節（換 seed 再訓練），也算部分執行，一樣寫進 results/partial/。
+    只跑一部分實驗時，用到沒跑的實驗的分析會略過（輸入的比較、換 seed 再訓練；沒跑 E6 時還有 E6 的方向），
+    所有輸出（JSON、圖、訓練記錄、cache）都寫進 results/partial/，檔名和完整執行一樣，
+    不會動到 results/ 裡完整執行的檔案。
+    skip_seeds=True 不做換 seed 再訓練，也算部分執行，一樣寫進 results/partial/。
     回傳存進 JSON 的那個 dict。
     """
     is_partial = bool(experiments) or skip_seeds
@@ -101,7 +102,7 @@ def run_task2(experiments: list[str] | None = None, log: Callable[[str], None] =
 
 def analyse(data: DitauData, parts: dict, outcome, full: bool, log: Callable[[str], None],
             seeds: bool = True) -> dict:
-    """第 8–12 節的分析，回傳要存進 JSON 的 dict（鍵的順序和 notebook 一樣）。"""
+    """實驗跑完之後的分析（完美回歸到換 seed 再訓練），回傳要存進 JSON 的 dict（鍵的順序和解答 notebook 一樣）。"""
     test = parts["test"]
     ceiling, ceiling_masses = analysis.perfect_regression(test)
     prior_only = analysis.no_network_prior(test)

@@ -2,6 +2,8 @@
 import sys
 from pathlib import Path
 
+# 單獨用 streamlit run 打開這一頁時，讓它找得到 colliderlab 套件：parents[3] 是 repo 最上層
+# （pages/ → app/ → colliderlab/ → repo）。從 main.py 啟動時 main.py 已經加過，這行沒有作用。
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 
 import matplotlib.pyplot as plt  # noqa: E402
@@ -41,6 +43,8 @@ truth = "H→bb" if labels[int(position)] == 1 else "light quark"
 st.write(f"真實標籤：**{truth}**（所有 80,000 個 jet 裡的編號 {jet_id}）")
 
 left, right = st.columns(2)
+# 沒有列 charged multiplicity：那個 channel 的像素值是粒子個數（1、2、…），
+# 而 plot_jet 的色階是 pT 比例（1e-5 到 0.3），畫出來每個有粒子的像素都會超過色階的上限。
 channel = left.selectbox("影像的 channel", ["all", "charged hadrons", "photons", "neutral hadrons", "leptons"])
 figure = helpers.jet_figure(prep, jet_id, channel, f"{truth}, channel: {channel}")
 left.pyplot(figure)

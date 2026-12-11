@@ -63,6 +63,7 @@ def test_data_summary(dimuon_data):
 
 @pytest.mark.slow
 def test_pair_mass_is_bit_identical_to_the_notebook_formula():
+    """pair_mass 和老師的 notebook 的寫法（float32 直接代公式）逐位元一樣。"""
     col = data.read_tree("dimuon")
     e1 = np.sqrt(col["px1"]**2 + col["py1"]**2 + col["pz1"]**2 + data.M_MU**2)
     e2 = np.sqrt(col["px2"]**2 + col["py2"]**2 + col["pz2"]**2 + data.M_MU**2)

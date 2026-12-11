@@ -85,8 +85,11 @@ def plot_average_images(img1: np.ndarray, img5: np.ndarray, labels: np.ndarray, 
 
 
 def plot_longer_training(h0: dict, h1: dict):
-    """h0、h1 是 M0L、M1L 的訓練曲線。左：M0L 的 loss（epoch 18 之後 validation loss 上升 = overfitting）；
-    右：M0L、M1L 的 validation AUC。"""
+    """h0、h1 是 M0L、M1L 的訓練曲線。左：M0L 的 loss（validation loss 最低的 epoch，h0["best_epoch"]，
+    之後 validation loss 上升 = overfitting）；右：M0L、M1L 的 validation AUC。
+
+    兩條灰色點線的 30、40 是 registry 裡 M0、M1 的 epoch 上限（MAIN_SPECS[0].epochs、MAIN_SPECS[1].epochs），
+    右圖的 y 範圍也是照現在的結果定的；改了 registry 的設定，這幾個數字要跟著改。"""
     use_style()
     fig, (a1, a2) = plt.subplots(1, 2, figsize=(12, 4.2))
     ep0 = np.arange(1, len(h0["val"]) + 1)
@@ -114,7 +117,7 @@ def plot_longer_training(h0: dict, h1: dict):
 
 
 def plot_roc(y_test: np.ndarray, scores: dict, results: dict):
-    """左邊是原 notebook 的畫法（x 是輕夸克效率，y 是 H→bb 效率）。右邊是同樣的曲線，
+    """左邊是老師的 notebook 的畫法（x 是輕夸克效率，y 是 H→bb 效率）。右邊是同樣的曲線，
     縱軸換成 1/ε_q（log），好的模型之間比較看得出差別。scores、results 是 {完整名稱: ...}。"""
     use_style()
     fig, (a1, a2) = plt.subplots(1, 2, figsize=(13, 5.8), layout="constrained")
@@ -147,7 +150,9 @@ def plot_roc(y_test: np.ndarray, scores: dict, results: dict):
 
 
 def plot_loss_curves(hist: dict, n_cols: int = 4):
-    """每個神經網路一格：train 和 validation 的 loss，點線是留下來的 epoch。hist 是 {完整名稱: 訓練曲線}。
+    """每個神經網路一格：train 和 validation 的 loss，點線是 validation loss 最低的 epoch。hist 是 {完整名稱: 訓練曲線}。
+
+    點線不一定是實際留下來的 epoch：M0 用的是最後一個 epoch（見 registry 的 keep）。
 
     格子排成幾列（每列 n_cols 格），讓每一格夠大；所有格子共用 y 軸，才能互相比較。
     圖例放在最後一個空格裡，每一格都不用再放。"""
@@ -159,7 +164,7 @@ def plot_loss_curves(hist: dict, n_cols: int = 4):
         epochs = np.arange(1, len(h["train"]) + 1)
         ax.plot(epochs, h["train"], label="train")
         ax.plot(epochs, h["val"], label="validation")
-        ax.axvline(h["best_epoch"], color="gray", ls=":", lw=1.2, label="kept epoch")
+        ax.axvline(h["best_epoch"], color="gray", ls=":", lw=1.2, label="lowest validation loss")
         ax.set_title(name.split(" ", 1)[0], fontsize=15)
         ax.set_xlabel("Epoch")
     for row in range(n_rows):

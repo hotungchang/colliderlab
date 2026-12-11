@@ -53,9 +53,10 @@ def global_features(data: JetData) -> np.ndarray:
     n_neutral = per_jet_sum(data, code == 7)
     n_electrons = per_jet_sum(data, np.isin(code, [1, 2]))
     n_muons = per_jet_sum(data, np.isin(code, [3, 4]))
-    # np.maximum.reduceat：從每個噴流的第一個粒子 (data.start) 開始，取到下一個噴流之前的最大值
+    # np.maximum.reduceat：從每個噴流的第一個粒子 (data.start) 開始，取到下一個噴流之前的最大值。
+    # 例：z = [0.5, 0.3, 0.2, 0.9, 0.1]、start = [0, 3]（第一個噴流是前 3 個粒子）→ [0.5, 0.9]
     lead_frac = np.maximum.reduceat(data.z, data.start)
-    girth = per_jet_sum(data, 1.0, data.z * data.dr)
+    girth = per_jet_sum(data, 1.0, data.z * data.dr)  # mask 傳 1.0：每個粒子都算，權重是 z·ΔR
     lep_frac = np.maximum.reduceat(np.where(is_lepton(code), data.z, 0.0), data.start)
     columns = [np.log(data.jpt), data.jmass, n_part, n_charged, n_photons, n_neutral,
                n_electrons, n_muons, lead_frac, girth, lep_frac]  # 順序同 GLOBAL_NAMES

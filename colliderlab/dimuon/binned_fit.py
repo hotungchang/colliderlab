@@ -7,6 +7,8 @@
 
 D 和 -2 ln L 只差一個和參數無關的常數，所以 errordef = 1，HESSE 給的就是 1σ 統計誤差。
 D/ndf 接近 1 表示 fit 得不錯（ndf = 格數 - 自由參數數）。
+D 也叫 Poisson χ²（Baker–Cousins 的 likelihood χ²）：命令列印的 D/ndf，和圖標題、互動 app 上寫的
+Poisson χ²/ndf 是同一個數（就是 minuit.fval）。
 
 模型寫成一個 density 函數：density(x, P) 回傳 (總和, {成分名稱: 成分})，單位 events/GeV，
 P 是 {參數名稱: 值}。第 i 格的 mu_i = density(格中心) * 格寬。
@@ -15,6 +17,7 @@ P 是 {參數名稱: 值}。第 i 格的 mu_i = density(格中心) * 格寬。
     BinnedFit.signal_in_range  訊號在 fit 範圍內的事件數和誤差
     BinnedFit.plot             資料 + fit + pull 圖
     background_start           背景的起始值（平的）
+    use_dimuon_style           Task 1 的圖的字級（17），BinnedFit.plot 和 figures.py 畫圖前呼叫
 """
 from __future__ import annotations
 
@@ -50,7 +53,19 @@ def background_start(data, lo: float, hi: float, nbins: int, order: int) -> dict
 
 
 class BinnedFit:
-    """一個質量區間的 binned fit。建好之後呼叫 run()。"""
+    """一個質量區間的 binned fit。建好之後呼叫 run()。
+
+    屬性的名字很短，因為其他檔案常用到（例如 fit.p["m_z"]、fit.e["m_z"]）：
+
+        n        每一格的事件數（長度 nbins 的 array）
+        edges    格子的邊界（長度 nbins + 1）
+        xc       每一格的中心 [GeV]
+        w        格寬 [GeV]
+        p        fit 出來的參數值 {名稱: 值}
+        e        每個參數的 1σ 統計誤差 {名稱: 誤差}
+        ndf      自由度 = 格數 − 自由參數數
+        minuit   iminuit 的 Minuit 物件；minuit.fval 是最小的 D
+    """
 
     def __init__(self, data, lo: float, hi: float, nbins: int, start: dict, density: Density,
                  limits: dict | None = None, fixed: tuple[str, ...] = ()):
@@ -123,7 +138,8 @@ class BinnedFit:
 
         參數 N 是對所有質量積分，包含範圍外的尾巴，所以不能直接當範圍內的訊號數。
         誤差傳遞：sigma_S = sqrt(g^T C g)，C 是 HESSE 的 covariance matrix，
-        g_i = dS/dp_i 用中央差分算（步長是參數大小的 1e-4 倍）。
+        g_i = dS/dp_i 用中央差分算：g_i ≈ [S(p_i + h) − S(p_i − h)] / (2h)，
+        步長 h 是參數大小的 1e-4 倍；參數接近 0 時至少 1e-7（= 1e-4 × 1e-3），免得 h 變成 0。
         """
         x = np.linspace(self.lo, self.hi, 20001)
         values = np.array(self.minuit.values)
