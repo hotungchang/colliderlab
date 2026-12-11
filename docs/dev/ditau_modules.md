@@ -1,7 +1,7 @@
 # ditau 子套件：模組對照表
 
 H → ττ 質量回歸。目標：用小型 neural network 修正 REC τ 的動量，讓重建的 M(ττ) 越窄越好（看 rms）。
-來源是 `Task2_solution` notebook；「cell」欄是 notebook 的 cell 編號（`# %% [code] cell N`）。
+來源是作業階段的解答 notebook（`Task2_solution`，沒有放進 repo；它的輸出存在 `tests/reference/`，是比對的標準）；「cell」欄是那本 notebook 的 cell 編號。
 
 ## 模組 / 函數 / 公式 / 來源
 
@@ -26,7 +26,7 @@ H → ττ 質量回歸。目標：用小型 neural network 修正 REC τ 的動
 | `experiments.py` | `EXPERIMENTS`、`SMALL`、`DEEP` | E0–E6 的設定 | 11 |
 | | `Outcome`、`resolve_names`、`log_line` | 一次跑實驗的全部產出；把 E0–E6 代號換成完整名稱（順序固定 E0 → E6）；訓練記錄的一行 | 11、13 |
 | | `baseline_results` | 不修正；固定縮放 s = mean(\|p_gen\|)/mean(\|p_rec\|)（用 train） | 5 |
-| | `train_experiment`、`evaluate`、`run_experiments` | 標準化 x' = (x − μ)/σ → 訓練 → test 指標（`train_experiment` 的 `seed` 預設 2026，第 12 節才換） | 13 |
+| | `train_experiment`、`evaluate`、`run_experiments` | 標準化 x' = (x − μ)/σ → 訓練 → test 指標（`train_experiment` 的 `seed` 預設 2026，換 seed 再訓練時才換） | 13 |
 | `analysis.py` | `perfect_regression`、`no_network_prior` | 網路猜對目標時的 M(ττ)（完美回歸）；p × 125/M_vis | 17 |
 | | `add_ceiling`、`comparison_pairs` | 把完美回歸的 rms 寫進各網路實驗的結果；決定每個網路要和哪一種完美回歸比（E3–E5 比 magnitude，E6 比 3 directions） | 17 |
 | | `bootstrap_widths`、`width_intervals`、`paired_differences` | 重抽 1000 次的 rms、σ68 的 95% 區間；配對差 | 19 |
@@ -50,7 +50,7 @@ H → ττ 質量回歸。目標：用小型 neural network 修正 REC τ 的動
 新加的：
 - 依 GEN 動量分組的 70/15/15 切分（避免同一個事件跨 train / test）、validation 選 epoch；
 - E1–E6 的七個實驗（標準化、rec_m、轉動不變特徵、較深的網路、log 目標、三個方向）；
-- 完美回歸的寬度、bootstrap 區間、第 10 節輸入分析、第 11 節方向分析、第 12 節換 seed 再訓練、三張圖、JSON 結果。
+- 完美回歸的寬度、bootstrap 區間、輸入分析、方向分析、換 seed 再訓練、三張圖、JSON 結果。
 
 套件新增的（notebook 沒有）：`save_trained` / `load_trained`（訓練後存網路，App 不用重訓就能畫質量分佈）、
 `--experiments` 選項、實驗和流程拆成模組。
@@ -58,7 +58,7 @@ H → ττ 質量回歸。目標：用小型 neural network 修正 REC τ 的動
 ## 指令與時間
 
 ```
-python -m colliderlab ditau                       # 全部：E0–E6、分析（含第 12 節換 seed 再訓練）、三張圖、results/task2_results.json（約 25–35 分鐘）
+python -m colliderlab ditau                       # 全部：E0–E6、分析（含換 seed 再訓練）、三張圖、results/task2_results.json（約 25–35 分鐘）
 python -m colliderlab ditau --skip-seeds          # 同上，但不做換 seed 再訓練（約 10 分鐘上下，是還沒有換 seed 時的時間）；輸出改存到 results/partial/
 python -m colliderlab ditau --experiments E0 E3   # 只跑一部分（E0 約 30 秒）；所有輸出（JSON、圖、訓練記錄、cache）改存到 results/partial/，不動 results/ 裡完整執行的檔案
 pytest                                            # 快速測試（整個 repo 約 35 秒，其中 ditau 的約 7 秒）

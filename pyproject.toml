@@ -1,3 +1,5 @@
+# 這個檔放套件的基本資料和 pytest 的設定。
+# 套件不需要 pip install：在 repo 最上層執行 python -m colliderlab（見 README 第 3 節）。
 [project]
 name = "colliderlab"
 version = "0.1.0"

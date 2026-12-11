@@ -64,7 +64,7 @@ app 不重新訓練任何網路（用 `results/task2_cache/`、`results/task3_ca
 | H→ττ | 約 7 秒（切分約 1 秒、載入 7 個網路） | 約 0.3–0.5 秒 |
 | H→bb jet | 約 12–19 秒（`prepare()`：讀 80,000 個噴流、建影像和粒子表） | 約 1.5–2 秒（大部分是兩三張圖轉成 PNG） |
 
-建議錄影前先把每一頁各開一次（快取留在 server 的記憶體裡，換頁不會重算）。
+每一頁第一次開的時候比較慢；之後快取留在 server 的記憶體裡，換頁不會重算。
 
 ## app 執行時需要的 results/ 檔案
 
@@ -95,7 +95,7 @@ app 不重新訓練任何網路（用 `results/task2_cache/`、`results/task3_ca
 
 ## 真實瀏覽器檢查（2026-11-20）
 
-用 headless Chrome + DevTools protocol（腳本在 repo 外），Streamlit 1.67、寬 1400 px。每個操作後檢查：沒有 `stException`、伺服器沒有 traceback、圖和數字有更新。
+用 headless Chrome + DevTools protocol 實際操作（Streamlit 1.67、寬 1400 px）。每個操作後檢查：沒有 `stException`、伺服器沒有 traceback、圖和數字有更新。
 
 | 頁面 | 操作 | 結果 |
 |---|---|---|

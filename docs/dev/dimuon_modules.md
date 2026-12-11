@@ -1,7 +1,7 @@
 # dimuon 子套件：模組、公式與 notebook 對照
 
 Task 1：用 100,000 對 μ⁺μ⁻ 算 invariant mass，對 8 個粒子峰（ω、φ、J/ψ、ψ(2S)、Υ(1S/2S/3S)、Z）做 binned Poisson likelihood fit，
-和 PDG 比較。程式在 `colliderlab/dimuon/`，notebook 的 cell 編號指 `Task1_solution`。
+和 PDG 比較。程式在 `colliderlab/dimuon/`。表裡的 notebook cell 編號指作業階段的解答 notebook（`Task1_solution`，沒有放進 repo；它的輸出存在 `tests/reference/`，是比對的標準）。
 
 ## 模組、函數、公式
 
