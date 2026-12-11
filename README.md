@@ -288,7 +288,7 @@ pip install -r requirements.txt
 
 `.venv\Scripts\activate` 是 Windows 命令提示字元的寫法。PowerShell 用 `.venv\Scripts\Activate.ps1`，如果被執行原則（execution policy）擋下，先執行 `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass`（只對目前這個視窗有效）；Git Bash 用 `source .venv/Scripts/activate`。兩次全新安裝測試裡，`pip install -r requirements.txt` 分別花了 8 分 15 秒和 5 分 42 秒。
 
-`requirements.txt` 只寫最低版本，`requirements-lock.txt` 是開發時實際安裝的確切版本。兩種裝法都試過，和解答 notebook 的比對結果一樣（照 `requirements.txt` 全新安裝時，numpy、awkward、torch 裝到比 lock 檔新的版本）。以後的新版本如果讓結果在最後幾位不一樣，`pytest -m slow` 會報出來；要完全重現，改用 `pip install -r requirements-lock.txt`。
+`requirements.txt` 只寫最低版本，`requirements-lock.txt` 是開發時實際安裝的確切版本。兩組版本都跑過，和解答 notebook 的比對結果一樣：lock 檔的版本就是開發時用的環境；照 `requirements.txt` 全新安裝時，numpy、awkward、torch 裝到比 lock 檔新的版本。以後的新版本如果讓結果在最後幾位不一樣，`pytest -m slow` 會報出來；要完全重現，改用 `pip install -r requirements-lock.txt`。
 
 資料（四個 ROOT 檔，共約 50 MB）和訓練好的網路已經放在 repo 裡，不用另外下載。下面的指令都在 repo 最上層執行。
 
