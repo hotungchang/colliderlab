@@ -1,14 +1,14 @@
 # AI_USAGE：AI 使用紀錄
 
-這個 project 的程式、測試、介面和示範 notebook 大部分是 AI 寫的。README、DEVELOPMENT.md 和這份文件，也是 Claude 先起草，11 月 28 日再由 Claude 改寫成現在的文字。我負責的是選題、決定形式和公開範圍、更正方向、要求檢查。
+這個 project 的程式、測試、介面和示範 notebook 大部分是 AI 寫的。README、DEVELOPMENT.md 和這份文件也是 Claude 起草的。我負責的是選題、決定形式和公開範圍、更正方向、要求檢查。
 
 ## 1. 用了哪些 AI 工具
 
 | 工具 | 用在哪裡 | 階段 |
 |---|---|---|
 | Claude Code（Anthropic） | 主要工具：在終端機對話，它讀寫檔案、跑程式和測試；作業的解答 notebook 和 Term Project 的套件、測試、介面、notebook、文件草稿都是它寫的。寫套件用 Claude Mythos 5.2，11/28 的更新用 Claude Fable 5.2；作業階段的模型沒有逐一核對 | 兩個階段 |
-| Claude 助手（主對話派出的 Claude 模型） | Sonnet 移植三個子套件、寫介面和示範 notebook、跑驗證和測試、用瀏覽器檢查介面、核對 README；11/28 Opus 更新 Task 2、3 並改寫文件和程式寫法，Sonnet 更新 Task 1。主對話寫規格、重跑確認、決定採不採納 | Term Project |
-| Gemini 4（Google；Argon、Hydrogen、Neon） | 只審，不能改檔或執行指令（我電腦上的小工具把檔案送給它）。11/15、16 審作業的解答、說明文件和投影片；Term Project 逐行審全部程式兩輪、審 README | 兩個階段 |
+| Claude 助手（主對話派出的 Claude 模型） | Sonnet 移植三個子套件、寫介面和示範 notebook、跑驗證和測試、用瀏覽器檢查介面；11/28 Opus 更新 Task 2、3 並把太濃縮的程式寫法改直白，Sonnet 更新 Task 1。主對話寫規格、重跑確認、決定採不採納 | Term Project |
+| Gemini 4（Google；Argon、Hydrogen、Neon） | 只審，不能改檔或執行指令（我電腦上的小工具把檔案送給它）。11/15、16 審作業的解答；Term Project 逐行審全部程式兩輪 | 兩個階段 |
 
 ## 2. 誰做了什麼
 
@@ -25,10 +25,7 @@
 | 三個示範 notebook | Sonnet（用產生腳本） | |
 | 跟上 11/21 版的 notebook（11/28） | Claude 比對新舊 notebook，Opus 和 Sonnet 更新，Claude 比對結果 | 問要不要跟著更新 |
 | 程式審閱 | Gemini 審，Claude 逐條決定採不採納 | |
-| README 初稿 | Claude 起草，11/28 由 Claude 改寫 | 讀過 |
-| README 審閱 | Sonnet 用程式核對，Gemini 審，Claude 決定怎麼改 | |
 | 數值驗證 | Claude 和 Sonnet（寫比對腳本、重跑） | |
-| DEVELOPMENT.md、AI_USAGE.md | Claude 起草，11/28 由 Claude 改寫 | 要求只寫方向和轉折、不逐字引用對話；兩份都讀過 |
 
 ## 3. 重要的對話（摘要）
 
@@ -50,16 +47,14 @@
 
 ### 3.5 2026-11-19 到 20：移植成套件、換另一家模型審
 
-我只說繼續做，做法是 Claude 決定的：三個 Sonnet 各移植一題，以重現解答 notebook 的每個數字為標準，比對時抓到兩個錯（第 5 節的 1、2）。之後 Gemini 審程式，採納的都是說明、小 bug 和寫法，沒有一項改變計算結果；README 的審閱找到 11 處要改。
+我只說繼續做，做法是 Claude 決定的：三個 Sonnet 各移植一題，以重現解答 notebook 的每個數字為標準，比對時抓到兩個錯（第 5 節的 1、2）。之後 Gemini 審程式，採納的都是說明、小 bug 和寫法，沒有一項改變計算結果。
 
 ## 4. 怎麼驗證 AI 的產出
 
 - 逐個數字比對：三題的結果檔都和作業 notebook 相同，Task 2 只有訓練秒數不同（pytest 容許 1e-9 的相對誤差）；Task 3 九個模型（M0 到 M6，加上訓練較久的 M0L、M1L）從頭重訓，分數逐位元相同。11/28 更新後也比過（DEVELOPMENT.md 第 4 節）。
 - 自動測試：分快、慢兩組。11/21 在當時最後一次改程式後全部通過；11/28 的那次和全新下載測試見 DEVELOPMENT.md 第 4、6 節。
 - 另一家模型審程式：Gemini 逐行審兩輪，每一條 Claude 都對照原始碼確認，有爭議的實際執行。
-- README：Sonnet 用程式核對表格和內文的數字、方程式、函數名、指令、路徑，都一致。Claude 在副本放 10 個錯給 Gemini，它抓到 9 個，漏掉的是兩個 arXiv 編號對調。
 - 介面：用沒有視窗的 Chrome 實際操作，沒有 exception，修了 4 個問題。
-- 參考文獻：README 第 6 節的論文用 Crossref、INSPIRE、arXiv 核對過作者、標題、卷期頁碼或報告編號，全部相符。
 - 看圖：15 張結果圖由 Claude 逐張看過，4 張重新排版。`results/` 的圖我自己也打開看過。
 
 ## 5. AI 出過的錯，和怎麼抓到的
@@ -68,8 +63,7 @@
 2. Sonnet 寫的 `ditau --experiments E0 E3` 在畫圖時丟 `ValueError`，部分執行還會蓋掉完整結果；驗證時特地去跑才發現（DEVELOPMENT.md 第 5 節的 2）。
 3. Claude 在作業分析裡把 E6 寫成「修正三個方向」，其實網路幾乎沒轉方向；我要求檢查「倒果為因」後，它重新訓練才抓到。
 4. Gemini 說 Voigt 寬度趨近 0 會算出 NaN，Claude 實測回傳有限值（1.0798），沒有採納；它也把三個網路的參數個數各少算一組 bias（例如 578 算成 514）。
-5. Gemini 審 README 時，11 處要改的一處都沒找到，還報了一個不是問題的問題，埋錯副本裡對調的那兩個 arXiv 編號它說「完全正確」；那 11 處是程式核對和交叉比對找到的。Claude 自己建議的一句措辭也太滿，後來改保守。
-6. `jets` 把含我電腦使用者名稱的完整路徑寫進會上傳的 `results/task3_training_log.txt`；Sonnet 上傳前掃出來，改成相對位置，其他結果檔的雜湊沒變。
+5. `jets` 把含我電腦使用者名稱的完整路徑寫進會上傳的 `results/task3_training_log.txt`；Sonnet 上傳前掃出來，改成相對位置，其他結果檔的雜湊沒變。
 
 ## 6. 我自己做的決定和問過的事
 
@@ -77,4 +71,4 @@
 - 11/14：要求重新確認老師 notebook 的 AUC，只回報、不改檔。作業階段要求幾輪檢查（3.2）。
 - 11/20：問過 E6 的 rms 為什麼變小、網路為什麼不轉方向、多大的夾角算方向量錯。
 - 11/28：問要不要跟上新版的解答 notebook。
-- 到 12/10：README、DEVELOPMENT.md、這份文件、`results/` 的圖，以及 Claude 另外寫的一份帶我讀程式的導讀（不在 repo 裡），我都讀過、看過。程式和測試我沒有親手寫或改；git 我沒有自己操作，12/10 的上傳是我要 Claude 做的。
+- 到 12/10：`results/` 的圖，以及 Claude 另外寫的一份帶我讀程式的導讀（不在 repo 裡），我都看過、讀過。程式和測試我沒有親手寫或改。
