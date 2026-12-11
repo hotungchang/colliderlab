@@ -6,7 +6,7 @@
 
 | 工具 | 用在哪裡 | 階段 |
 |---|---|---|
-| Claude Code（Anthropic） | 主要工具：在終端機對話，它讀寫檔案、跑程式和測試；作業的解答 notebook 和 Term Project 的套件、測試、介面、notebook、文件草稿都是它寫的。寫套件用 Claude Mythos 5.2，11/19 讀 COOL 要求和學 Git 用 Claude Opus 5.5，11/28 用 Claude Fable 5.2，12/10 用 Claude Mythos 5.2；作業階段的模型沒有逐一核對 | 兩個階段 |
+| Claude Code（Anthropic） | 主要工具：在終端機對話，它讀寫檔案、跑程式和測試；作業的解答 notebook 和 Term Project 的套件、測試、介面、notebook、文件草稿都是它寫的。寫套件用 Claude Mythos 5.2，11/19 讀 COOL 要求和學 Git 用 Claude Opus 5.5，11/28 用 Claude Fable 5.2，12/10 用 Claude Mythos 5.2，12/11 用 Claude Fable 5.2；作業階段的模型沒有逐一核對 | 兩個階段 |
 | Claude 助手（主對話派出的 Claude 模型） | Sonnet 移植三個子套件、寫介面和示範 notebook、跑驗證和測試、用瀏覽器檢查介面、核對 README；11/28 Opus 更新 Task 2、3 並改寫文件和程式寫法，Sonnet 更新 Task 1。主對話寫規格、重跑確認、決定採不採納 | Term Project |
 | Gemini 4（Google；Argon、Hydrogen、Neon） | 只審，不能改檔或執行指令（我電腦上的小工具把檔案送給它）。11/15、16 審作業的解答、說明文件和投影片；Term Project 逐行審全部程式兩輪、審 README；11/28 扮演助教指出哪裡像 AI 寫的 | 兩個階段 |
 | agent-desktop | 讓 Claude 在我的螢幕上操作 VS Code，示範 Git 和 GitHub 的六課 | Term Project |
@@ -32,7 +32,7 @@
 | 更正方向和用詞 | 我 | 三題是老師實驗室的功課，不是課程；學 Git 時要它一步步教，不要替我做 |
 | 學 Git、GitHub、VS Code | Claude 示範，我看著學 | 看完六課；要求刪掉練習資料夾和練習 repo |
 | DEVELOPMENT.md、AI_USAGE.md | Claude 起草，11/28 由 Claude 改寫 | 要求只寫方向和轉折、不逐字引用對話；11/28 要它處理太像 AI 的問題；兩份都讀過 |
-| 一頁構想書（12/10；不在 repo 裡） | Claude 依 README 起草、排成一頁 PDF，逐項對過 README 和測試檔，並上傳到 COOL | 決定署名只寫學號和姓名；確定是一個人做；要它直接上傳 |
+| 一頁構想書（12/10、12/11；不在 repo 裡） | Claude 依 README 起草、排成一頁 PDF，逐項對過 README 和測試檔，並上傳到 COOL。12/11 Claude 把同一份文字做成 Word 檔，檢查我改過的版本，再重交一次 | 決定署名只寫學號和姓名；確定是一個人做；要它直接上傳。12/11 我在 Word 上改了說明題目來源的那一句，其餘維持 Claude 寫的原文 |
 | `git init`、commit、push（12/10） | Claude 操作 | repo 的名字和公開是我之前決定的；要它直接做完 |
 | 影片錄製 | 還沒做 | |
 
@@ -73,6 +73,10 @@
 ### 3.9 2026-12-10：構想書、清理、上傳
 
 我要 Claude 再看一次 COOL，並確認老師的題目和我的解答 notebook 沒有變（題目、資料、結果檔的雜湊都和 repo 裡的相同）。之後我要它把剩下的事直接做完：它依 README 做了一頁構想書並上傳到 COOL，清掉不會上傳的暫存結果，做了 `git init`、commit 和 push。push 之後它在 GitHub 上檢查 README 的顯示，發現式子有兩種顯示不正常，改了寫法再 push 一次。
+
+### 3.10 2026-12-11：構想書重交
+
+我說構想書讀起來太像 AI 做的。Claude 改寫了比較短的一版，我看過之後覺得原本的比較好，要它把原本那份做成 Word 檔讓我自己改。我只改了第二節裡說明題目來源的那一句。Claude 檢查時指出同一句裡「題目」出現兩次，提議改成「這個題目來自我剛加入陳凱風教授實驗室時做的練習」，我同意，它改好後轉成 PDF 重新交到 COOL。構想書其餘的文字仍是 Claude 12/10 寫的。
 
 ## 4. 怎麼驗證 AI 的產出
 
