@@ -2,16 +2,16 @@
 
 ## 1. 題目從哪裡來
 
-ColliderLab 的題目是陳凱風老師給我的三個練習作業。我加入老師的實驗室之後，老師給了三本 Jupyter notebook：Task 1 算 dimuon 的 invariant mass，Task 2 用 neural network 修正 H → ττ 的動量，Task 3 分辨 H → bb̄ 和輕夸克的 jet。2026 年 10 月我用 Claude 把三題做完，寫成三個解答 notebook，之後到 11 月 21 日又檢查、修改了幾輪。Term Project 則是把這些作業重寫成一個有結構、有測試、有命令列和網頁介面的 Python 套件。
+ColliderLab 的題目是陳凱風老師給我的三個練習作業。我加入老師的實驗室之後，老師給了三本 Jupyter notebook：Task 1 算 dimuon 的 invariant mass，Task 2 用 neural network 修正 H → ττ 的動量，Task 3 分辨 H → bb̄ 和輕夸克的 jet。2026 年 10 月我用 Claude 把三題做完，寫成三個解答 notebook，之後到 11 月 21 日又檢查、修改了幾輪。Term Project 是把這些作業重寫成一個有結構、有測試、有命令列和網頁介面的 Python 套件。
 
-這個 project 的程式大部分是 AI 在我的指示下寫的：作業階段的解答 notebook 是 Claude 寫的，Term Project 階段的套件、測試、介面、示範 notebook 和文件草稿也是。我做的是選題、決定要做成什麼形式和哪些可以公開、在它方向錯的時候更正、要求它做檢查。每一項是誰做的，寫在 [AI_USAGE.md](AI_USAGE.md)；這份文件講東西從哪裡來、做了哪些決定、過程和遇到的問題。
+這個 project 是我指示 Claude 做的：作業階段的解答 notebook 是 Claude 寫的，Term Project 階段的套件、測試、介面、示範 notebook 和文件草稿也是。我做的是選題、決定做成什麼形式和哪些可以公開、給它限制、指定要查哪幾種錯、對結果提問，方向錯的時候更正它。分工的細節和我怎麼用 AI，寫在 [AI_USAGE.md](AI_USAGE.md)；這份文件講東西從哪裡來、做了哪些決定、過程和遇到的問題。
 
 ## 2. 來源：老師給的、作業階段加的、這個 project 加的
 
 三個階段這樣分：
 
 - 老師給的：三本原始 notebook（原封不動放在 `notebooks/original/`）和四個 ROOT 資料檔。
-- 作業階段加的：2026 年 10 月到 11 月 18 日，Claude 照作業提示寫進解答 notebook 的內容；11 月 21 日 Claude 又把 notebook 更新了一版，加了兩項（表中標「11-21」）。這三本解答 notebook 沒有放進 repo；它們的輸出存在 `tests/reference/`，是套件逐個數字比對的標準，`docs/dev/` 裡三個分析子套件的對照表也列了每個函數對應解答 notebook 的哪一格。
+- 作業階段加的：2026 年 10 月到 11 月 18 日做作業時，照作業提示加進解答 notebook 的內容；11 月 21 日解答 notebook 又更新了一版，加了兩項（表中標「11-21」）。這三本解答 notebook 沒有放進 repo；它們的輸出存在 `tests/reference/`，是套件逐個數字比對的標準，`docs/dev/` 裡三個分析子套件的對照表也列了每個函數對應解答 notebook 的哪一格。
 - 這個 project 加的：2026 年 11 月 19 日起，套件裡解答 notebook 沒有的部分。
 
 | | 老師給的 | 作業階段加的 | 這個 project 加的 |
@@ -32,23 +32,23 @@ ColliderLab 的題目是陳凱風老師給我的三個練習作業。我加入�
 
 參考或沿用的現有東西：
 
-- 老師的 notebook：資料讀法、能量和 invariant mass 的公式、固定縮放、`FCNet` 的結構（成為 E0）、`CNNet`（成為 M0）、`get_jet_image`（保留成 `get_jet_image_original`，拿來檢查 Claude 寫的快速版影像對不對）。
+- 老師的 notebook：資料讀法、能量和 invariant mass 的公式、固定縮放、`FCNet` 的結構（成為 E0）、`CNNet`（成為 M0）、`get_jet_image`（保留成 `get_jet_image_original`，拿來檢查快速版的影像對不對）。
 - 套件：uproot、iminuit（MINUIT）、SciPy（`voigt_profile`、`crystalball`）、PyTorch、scikit-learn（`roc_auc_score`）、`pdg`、Streamlit、pytest。
 - 方法：Crystal Ball 函數、Particle Flow Network（Komiske 等人）、jet image（de Oliveira 等人）、bootstrap（Efron），出處列在 README 第 6 節。程式是照這些方法和套件的文件重新寫的。
 
 ## 3. 功能規劃和做過的決定
 
-2026-11-19 我請 Claude 開始做 Term Project，它先問了我四個問題：個人做還是分組、三個解答 notebook 要整理成什麼形式、資料要不要放進 repo、文件用什麼語言。形式那一題問的是只做套件加命令列加 notebook，還是再加一個互動介面（它提到評分標準要求說明主要模組和函數，而且要和物理公式對應）。我選了再加一個互動介面，所以最後有四塊：Python 套件、`python -m colliderlab` 命令列、三個示範 notebook、Streamlit 介面。
+2026-11-19 我請 Claude 開始做 Term Project。動手之前它問了我四個問題：個人做還是分組、三個解答 notebook 要整理成什麼形式、資料要不要放進 repo、文件用什麼語言。影響最大的是形式和資料。
 
-資料那一題，四個 .root 檔共約 50 MB，Claude 建議不放資料、附下載腳本，因為放進去等於把老師的資料再散布出去。我選了直接放進 repo，這樣拿到 repo 的人不用另外下載就能重現結果；老師的原始 notebook 我也決定一起放。
+形式那一題問的是只做套件、命令列和 notebook，還是再加一個互動介面（它提到評分標準要求說明主要模組和函數，而且要和物理公式對應）。我選了再加一個互動介面，所以最後有四塊：Python 套件、`python -m colliderlab` 命令列、三個示範 notebook、Streamlit 介面。
 
-名字是我請 Claude 多列幾個候選，看過之後選了 colliderlab。文件和 docstring 用中文、專有名詞用英文，也是我在同一輪問題裡選的。要個人做還是分組，COOL 上沒寫，我選了「不確定」，先照個人做。到 12 月 10 日再看 COOL，構想、GitHub 網址、影片三個繳交區都是每個人各自繳交，也沒有分組，所以確定是我一個人做。
+資料那一題，四個 .root 檔共約 50 MB。Claude 建議不放資料、附下載腳本，因為放進去等於把老師的資料再散布出去。我選了直接放進 repo，這樣拿到 repo 的人不用另外下載就能重現結果；老師的三本原始 notebook 我也決定一起放。
 
-AI 的使用紀錄怎麼寫也是開工時定的：在 [AI_USAGE.md](AI_USAGE.md) 列出每一項是誰做的。
+名字是我請 Claude 多列幾個候選，看過之後選了 colliderlab。文件和 docstring 用中文、專有名詞用英文，也是我選的。個人還是分組，COOL 上沒寫，先照個人做；12 月 10 日確認每個繳交區都是各自繳交，所以是我一個人做。
 
-驗收標準是 Claude 訂的：套件要重現原本解答 notebook 的每一個數字。這樣三個子套件可以分給三個助手各寫一題，寫完用程式逐個數字比對，不用只靠讀程式判斷對不對。
+驗收標準是 Claude 提的：套件要重現解答 notebook 的每一個數字。這樣三題可以分給三個助手各移植一題，寫完用程式逐個數字比對，不用只靠讀程式判斷對不對。
 
-公開之前我更正了一件事。初稿裡到處寫「專題課」「課程」，但這三題不是哪一門課的作業，是我加入陳凱風老師的實驗室之後老師給的功課。之後 repo 裡所有相關的用詞都改了。
+公開之前我更正了用詞。初稿到處寫「專題課」「課程」，但這三題不是哪一門課的作業，是我加入陳凱風老師的實驗室之後老師給的功課；repo 裡相關的用詞都改了。
 
 最後 repo 裡有這些東西：
 
@@ -62,15 +62,16 @@ AI 的使用紀錄怎麼寫也是開工時定的：在 [AI_USAGE.md](AI_USAGE.md
 
 作業階段簡單說：10 月 9 日我把老師的三個 Colab 連結給 Claude，要它把三題全部做完，它寫了三個解答 notebook。Task 3 要訓練很久，所以我要求每個模型訓練完先存結果。10 月中到 11 月中我又要它做了幾輪檢查，看分析裡有沒有事先偷看答案（用了分析時不該知道的資訊）、循環論證、倒果為因，結果找到兩處理由寫錯：E6 其實沒有修正方向（第 5 節的 3），E3 的進步來自輸入多了兩顆 τ 合起來的 visible mass M_vis（README 4.2 節的第 3 點；[AI_USAGE.md](AI_USAGE.md) 3.2）。
 
-Term Project 階段從 2026-11-19 開始，到目前分成七個工作階段：
+Term Project 階段從 2026-11-19 開始，到目前分成八個工作階段：
 
-1. 11-19 下午：我請 Claude 讀 COOL 上 Term Project 的要求，又上了 Git、GitHub、VS Code 的六課（Claude 在我的螢幕上示範，我看著學）。接著 Claude 寫共用模組和三份規格，三個 Sonnet 助手各移植一題。Task 1 最快，十幾分鐘就做完，數字和解答 notebook 全部相同。中途我要關機，Claude 要助手先寫交接紀錄。
-2. 11-19 晚上：重跑 ditau、續跑 jets 的重訓、跑全部測試、看結果圖；同時另一個 Sonnet 寫 Streamlit 介面，再一個 Sonnet 用真的瀏覽器檢查。
-3. 11-19 深夜：Gemini 逐行審了全部程式兩輪，Claude 逐條決定採不採納；四張圖重新排版；讓部分執行不會蓋掉完整結果；Claude 寫了 README 初稿。
-4. 11-20：三個示範 notebook，介面在真的瀏覽器裡實測，README 審閱（對照程式逐句核對、Gemini 審，並在副本裡故意放幾個錯，看審閱抓不抓得到），用詞更正。
-5. 11-21：在乾淨的資料夾做全新下載測試；上傳前的整理（`.gitignore`、`requirements-lock.txt`，並把訓練紀錄檔裡的本機完整路徑改成相對位置）；查證參考文獻；Claude 起草這份文件和 AI_USAGE.md，另外寫了一份帶我讀程式的導讀（不在 repo 裡）。
-6. 11-28：跟上新版的解答 notebook；Claude 派助手把文件和程式的寫法改得更直白。經過見下面。
-7. 12-10：我要 Claude 再看一次 COOL（構想的截止日改成 12 月 14 日，多了三個繳交區），並確認老師的題目和我的解答 notebook 在 11-28 之後沒有變。之後我要它把剩下的事直接做完：做一頁構想書並上傳到 COOL、清掉不會上傳的暫存結果、`git init`、commit、push。push 之後 Claude 在 GitHub 上看 README，發現有編號的式子排版壞掉，中文標點旁邊的行內式子也沒有被辨識，改了式子的寫法再 push 一次（式子內容沒變）。
+1. 11-19 下午：我請 Claude 讀 COOL 上 Term Project 的要求，確認這三題可以當題目。接著它寫共用模組和三份規格，三個 Sonnet 助手各移植一題。Task 1 最快，十幾分鐘就做完，數字和解答 notebook 全部相同。中途我要關機，工作先寫成交接紀錄（第 5 節的 10）。
+2. 11-19 晚上：重跑 ditau、續跑 jets 的重訓、跑全部測試、看結果圖；同時另一個助手寫 Streamlit 介面，再一個助手用真的瀏覽器操作檢查（第 5 節的 6）。
+3. 11-19 深夜：另一家模型（Gemini）逐行審了全部程式兩輪，Claude 逐條對照原始碼決定採不採納；四張圖重新排版；讓部分執行不會蓋掉完整結果（第 5 節的 2）；Claude 寫了 README 初稿。
+4. 11-20：三個示範 notebook；介面在真的瀏覽器裡實測；README 審閱（對照程式逐句核對、Gemini 審，並在副本裡故意放幾個錯，看審閱抓不抓得到，第 5 節的 7）。
+5. 11-21：在乾淨的資料夾做全新下載測試；上傳前的整理（`.gitignore`、`requirements-lock.txt`，並把訓練紀錄檔裡的本機完整路徑改成相對位置）；查證參考文獻；Claude 起草這份文件和 AI_USAGE.md。它另外寫了一份帶我讀程式的導讀（不在 repo 裡），我讀過。
+6. 11-28：跟上新版的解答 notebook，並整理文件和程式的寫法。經過見下面。
+7. 12-10：我要 Claude 再看一次 COOL 上的要求，並確認老師的題目和解答 notebook 在 11-28 之後沒有變，然後上傳到 GitHub。上傳後發現 README 的式子在 GitHub 上顯示壞掉，改了寫法（第 5 節的 12）。
+8. 12-11：我要它把要交的內容從頭再檢查一遍，找到文件和程式說明互相對不上的地方，都改了（第 5 節的 13）。
 
 git 的紀錄從 2026-12-10 才開始。在那之前整個 project 沒有用 git，所以前六個階段沒有 commit 歷史，第一個 commit 就是當時已經做好的全部內容。`git init`、commit、push 是我請 Claude 操作的，repo 在 <https://github.com/hotungchang/colliderlab>。
 
@@ -118,7 +119,7 @@ Streamlit 的自動測試全過，但用 Chrome 實際操作還是找到 3 個�
 
 ### 7. README 和程式不一致
 
-README 初稿是 Claude 寫的，審閱時找到 11 處要改，例如歸一化的敘述和三條式子矛盾、固定縮放的比較方式不公平，以及 `requirements.txt` 少了 `pdg`（沒裝的話 PDG 數值和 reference 差 1e-7，逐數字測試會失敗）。都改了。
+README 初稿審閱時找到 11 處要改，例如歸一化的敘述和三條式子矛盾、固定縮放的比較方式不公平，以及 `requirements.txt` 少了 `pdg`（沒裝的話 PDG 數值和 reference 差 1e-7，逐數字測試會失敗）。都改了。
 
 ### 8. Task 1 的資料是真的還是模擬的
 
@@ -135,6 +136,16 @@ J/ψ、Υ(1S)、Z 的 pull 分別是 -8.0、-5.4、-9.5。Z 把 fit 範圍的系
 ### 11. 舊的比對腳本被清掉了
 
 11-19、11-20 用的比對腳本和示範 notebook 的產生腳本放在暫存資料夾，11-28 要用時已經不在了。所以這次 Task 1、Task 3 直接比對結果檔和圖檔的雜湊，Task 2 的訓練秒數每次不同，就重寫了一個逐個數字比對的腳本；示範 notebook 則用一個小腳本重新執行。
+
+### 12. README 的式子在 GitHub 上顯示壞掉（12-10）
+
+上傳之後在 GitHub 上看 README，才發現三個問題：有編號的式子（原本用 `\tag`）排版壞掉；GitHub 不允許 `\operatorname`；行內式子旁邊是中文標點時，不會被辨識成數學式。改法是 24 條有編號的式子把 `\tag{n}` 改成 `\qquad (n)`，`\operatorname` 改成 `\mathrm`，行內式子全部換成 GitHub 另一種寫法（錢字號裡面再包一層反引號）。式子內容沒有變。之後每次改 README，都先用 GitHub 的 Markdown API 轉一次，確認每條式子都有被辨識（12-11 是 221 個）。
+
+### 13. 交之前再查一遍，文件和程式說明有對不上的地方（12-11）
+
+12-11 我要 Claude 把要交的內容從頭再檢查一遍。它派助手分別審三份文件和程式裡的文字，再派別的助手照審查結果修改，改完它自己逐處核對。找到的主要問題：README 有一處還把 E6 寫成修正三個方向，和這份文件第 5 節的 3 矛盾；README 漏寫 ψ(2S) 用的峰形；程式的註解指到 repo 裡沒有的 notebook 節號；`ditau --experiments` 打錯實驗名稱時要等讀完資料才報錯；loss 曲線圖的圖例對 M0 不正確；介面總覽頁把 Task 1 的真實資料寫成模擬資料。
+
+都改了，計算結果沒有變：46 個改過的程式檔裡 38 個只動了說明文字，其餘 8 個逐一看過；dimuon、jets 重跑後結果檔不變，快的和慢的測試共 195 個重跑全部通過。
 
 ## 6. 已知的限制和還沒做的事
 
