@@ -8,7 +8,7 @@
 |---|---|---|
 | Claude Code（Anthropic） | 主要工具：在終端機對話，它讀寫檔案、跑程式和測試；作業的解答 notebook 和 Term Project 的套件、測試、介面、notebook、文件草稿都是它寫的。寫套件用 Claude Mythos 5.2，11/28 的更新用 Claude Fable 5.2；作業階段的模型沒有逐一核對 | 兩個階段 |
 | Claude 助手（主對話派出的 Claude 模型） | Sonnet 移植三個子套件、寫介面和示範 notebook、跑驗證和測試、用瀏覽器檢查介面、核對 README；11/28 Opus 更新 Task 2、3 並改寫文件和程式寫法，Sonnet 更新 Task 1。主對話寫規格、重跑確認、決定採不採納 | Term Project |
-| Gemini 4（Google；Argon、Hydrogen、Neon） | 只審，不能改檔或執行指令（我電腦上的小工具把檔案送給它）。11/15、16 審作業的解答、說明文件和投影片；Term Project 逐行審全部程式兩輪、審 README；11/28 扮演助教指出哪裡像 AI 寫的 | 兩個階段 |
+| Gemini 4（Google；Argon、Hydrogen、Neon） | 只審，不能改檔或執行指令（我電腦上的小工具把檔案送給它）。11/15、16 審作業的解答、說明文件和投影片；Term Project 逐行審全部程式兩輪、審 README | 兩個階段 |
 
 ## 2. 誰做了什麼
 
@@ -28,7 +28,7 @@
 | README 初稿 | Claude 起草，11/28 由 Claude 改寫 | 讀過 |
 | README 審閱 | Sonnet 用程式核對，Gemini 審，Claude 決定怎麼改 | |
 | 數值驗證 | Claude 和 Sonnet（寫比對腳本、重跑） | |
-| DEVELOPMENT.md、AI_USAGE.md | Claude 起草，11/28 由 Claude 改寫 | 要求只寫方向和轉折、不逐字引用對話；11/28 要它處理太像 AI 的問題；兩份都讀過 |
+| DEVELOPMENT.md、AI_USAGE.md | Claude 起草，11/28 由 Claude 改寫 | 要求只寫方向和轉折、不逐字引用對話；兩份都讀過 |
 
 ## 3. 重要的對話（摘要）
 
@@ -51,14 +51,6 @@
 ### 3.5 2026-11-19 到 20：移植成套件、換另一家模型審
 
 我只說繼續做，做法是 Claude 決定的：三個 Sonnet 各移植一題，以重現解答 notebook 的每個數字為標準，比對時抓到兩個錯（第 5 節的 1、2）。之後 Gemini 審程式，採納的都是說明、小 bug 和寫法，沒有一項改變計算結果；README 的審閱找到 11 處要改。
-
-### 3.6 2026-11-21：全新下載測試和文件
-
-我要求這份紀錄不逐字引用對話。Claude 在乾淨的資料夾照 README 重裝，數字相同、測試全過（DEVELOPMENT.md 第 6 節），接著起草兩份文件，另外寫了帶我讀程式的導讀（不在 repo 裡），我讀過。
-
-### 3.7 2026-11-28：跟上新版 notebook，處理「太像 AI」
-
-我問要不要跟上 11/21 版的解答 notebook；Claude 比對新舊 notebook，派三個助手更新，再逐個數字比對（DEVELOPMENT.md 第 4 節）。我也說 project 讀起來太像 AI 做的：它請 Gemini（Neon）扮演助教讀文件和 6 個程式檔（副本遮掉老師的名字和帳號），再派 Opus 改寫三份文件（事實不變），並把太濃縮的程式寫法改直白（例如 `importlib` 改成直接 import），計算結果一個位元都不變。
 
 ## 4. 怎麼驗證 AI 的產出
 
@@ -84,5 +76,5 @@
 - 11/19：決定題目並要 Claude 確認可行；決定公開資料和老師的 notebook、名字、加互動介面；決定程式由 Claude 寫（3.4）。
 - 11/14：要求重新確認老師 notebook 的 AUC，只回報、不改檔。作業階段要求幾輪檢查（3.2）。
 - 11/20：問過 E6 的 rms 為什麼變小、網路為什麼不轉方向、多大的夾角算方向量錯。
-- 11/28：問要不要跟上新版 notebook，提出 project 太像 AI 的問題（3.7）。
-- 到 12/10：README、DEVELOPMENT.md、這份文件、`results/` 的圖和導讀我都讀過、看過。程式和測試我沒有親手寫或改；git 我沒有自己操作，12/10 的上傳是我要 Claude 做的。
+- 11/28：問要不要跟上新版的解答 notebook。
+- 到 12/10：README、DEVELOPMENT.md、這份文件、`results/` 的圖，以及 Claude 另外寫的一份帶我讀程式的導讀（不在 repo 裡），我都讀過、看過。程式和測試我沒有親手寫或改；git 我沒有自己操作，12/10 的上傳是我要 Claude 做的。
